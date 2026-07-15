@@ -6,16 +6,16 @@
 </head>
 <body>
 
-	<article>
-		<h2>Login</h2>
-	</article>
+	<?php include('../includes/header.php');?>
 
-<div id = "box">
+<div class = "box">
+	<h2>Login</h2>
+	<form>
 	Username / Email: <input type = "text"><br>
-	Password: <input type = "text" name = "password"><br>
-	<p id = ""></p><br>
+	Password: <input type = "password" name = "password"><br>
+	<p id = "login_error" class = "error"></p><br>
 	<button>Login</button><br><br>
-	
+	</form>
 	<a href = "../register/">No Account? Click here to register</a>
 </div>
 

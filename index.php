@@ -5,16 +5,16 @@
 </head>
 <body>
 	<?php include('includes/header.php');?>
+	
+	<h1 class = "h1_page">Search Recipe</h1><br>
+<div class = "center">
+	<form>
+		<input type = "text" id = "homeSearch"><br>
+	</form>
+</div>
+
 	<article>
-		<h2></h2>
-	</article>
-
-
-	<input type = "text"><br>
-
-
-	<article>
-		<h2>Recommand Recipes</h2>
+		<h1 id = "recommand" class = "h1_page">Recommanded Recipes</h1>
 	</article>
 
 </body>

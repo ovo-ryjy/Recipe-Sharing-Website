@@ -1,14 +1,39 @@
-#box{
+.center{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.box{
 	border:2px solid black;
 	width:700px;
 	margin:40px auto;
-	padding:20px;
+	padding:0px 20px 20px;
 }
 
 #pageHeader{
 	background-color:orange;
+	padding:0.25mm 10px 0.25mm;
 }
 
 body{
 	margin:0px;
+}
+
+#recommand{
+	font-size:32px;
+}
+
+.h1_page{
+	font-size:40px;
+}
+
+.h1_page,h2{
+	text-align:center;
+}
+
+#homeSearch{
+	width:500px;
+	height:30px;
+	font-size:16px;
 }
