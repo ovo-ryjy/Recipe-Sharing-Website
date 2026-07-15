@@ -1,0 +1,43 @@
+/*  CSS 放在 <head>：
+    <head>
+        <link rel="stylesheet" href="../css/mystyle.css">
+    </head>
+
+    因为 CSS 要先加载，避免网页一开始没有样式。
+*/
+table{
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left;
+}
+th{
+    padding: 4px 4px;
+}
+td{
+    padding:0;
+}
+.category-container{
+    display: flex;
+    margin: 16px 16px;
+}
+
+.category,.cookingMethod{
+    flex: 1;
+}
+
+.btn{
+    background-color: white;
+    color: black;
+    width: 100%;
+    text-align: left;
+    margin: 0;
+    padding: 4px 6px;
+    border: 1px solid black;
+    border-radius: 0px;
+    cursor: pointer;
+}
+
+.btn.active{
+    background-color: orange;
+    color: white;
+}
