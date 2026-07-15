@@ -1,21 +1,28 @@
 <html>
 <head>
-<title>Register</title>
+	<title>Register</title>
+	<link rel="stylesheet" href="../styles/style.css">
+	<script>
+		function register{
+			if(password != comfirm_password)
+		}
+	</script>
 </head>
 <body>
-<article>
-	<h2>Register</h2>
-</article>
+	<article>
+		<h2>Register</h2>
+	</article>
 <div id = "box">
-<form>
 
-	username: <input type = "text" name = "username"><br>
-	email: <input type = "text" name = "email"><br>
-	password: <input type = "text" name = "password"><br>
-	comfirm password: <input type = "text" name = "comfirm_password"><br>
-	<input type = "submit">
+
+	Username: <input type = "text" name = "username"><br>
+	Email: <input type = "text" name = "email"><br>
+	Password: <input type = "text" name = "password"><br>
+	Comfirm Password: <input type = "text" name = "comfirm_password"><br>
+	<p id = ""></p><br>
+	<button>Register</button><br>
 	
-</form>
+
 </div>
 
 </body>

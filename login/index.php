@@ -11,12 +11,12 @@
 	</article>
 
 <div id = "box">
-	username/email: <input type = "text"><br>
-	password: <input type = "text" name = "password"><br>
+	Username / Email: <input type = "text"><br>
+	Password: <input type = "text" name = "password"><br>
 	<p id = ""></p><br>
-	<button></button>
+	<button>Login</button><br><br>
 	
-	<a href = "/assignment/register/">No Account? Click here to register</a>
+	<a href = "../register/">No Account? Click here to register</a>
 </div>
 
 </body>

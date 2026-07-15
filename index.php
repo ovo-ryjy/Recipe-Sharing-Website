@@ -1,6 +1,6 @@
 <html>
 <head>
-	<link rel="stylesheet" href="./styles/mystyle.css">
+	<link rel="stylesheet" href="./styles/style.css">
 	<title>Recipe Sharing</title> <!-->
 </head>
 <body>
