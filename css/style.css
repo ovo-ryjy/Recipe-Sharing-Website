@@ -5,6 +5,32 @@
 
     因为 CSS 要先加载，避免网页一开始没有样式。
 */
+
+.search-container{
+    display: flex;
+    margin: 5px 16px;
+    
+}
+
+#searchBox{
+    flex: 1;
+    font-size: medium;
+    padding: 2px 4px;
+}
+
+#searchButton{
+    width: 100px;
+    font-size: medium;
+    padding: 2px 4px;
+    background-color: orange;
+    color: white;
+    border-width: 1px;
+}
+
+#searchButton:active{
+    background-color: rgb(255, 111, 0);
+}
+
 table{
     border-collapse: collapse;
     width: 100%;
@@ -16,9 +42,10 @@ th{
 td{
     padding:0;
 }
-.category-container{
+
+.table-container{
     display: flex;
-    margin: 16px 16px;
+    margin: 5px 16px;
 }
 
 .category,.cookingMethod{
