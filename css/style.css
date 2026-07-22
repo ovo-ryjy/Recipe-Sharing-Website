@@ -7,40 +7,44 @@
 */
 
 body{
-
-    margin:0;
-
+    margin:20px 10px;
     font-family:Arial, Helvetica, sans-serif;
-
     background:#FFF8F2;
-
     color:#333;
-
 }
 
 .search-container{
     display: flex;
-    margin: 5px 16px;
-    
+    margin: 16px 16px;
 }
 
 #searchBox{
     flex: 1;
     font-size: medium;
-    padding: 2px 4px;
+    padding: 10px 15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    border-radius:10px;
+    font-size:20px;
+    font-weight:bold;
+    border-width: 1px;
 }
 
 #searchButton{
     width: 100px;
     font-size: medium;
-    padding: 2px 4px;
-    background-color: orange;
+    padding: 10px 10px;
+    background-color: #FF8A65;
     color: white;
     border-width: 1px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    border-radius:10px;
+    cursor:pointer;
+    font-size:20px;
+    font-weight:bold;
 }
 
 #searchButton:active{
-    background-color: rgb(255, 111, 0);
+    background-color:#f4734b;
 }
 
 table{
@@ -49,7 +53,8 @@ table{
     text-align: left;
 }
 th{
-    padding: 4px 4px;
+    padding: 6px 10px;
+    font-size:19px;
 }
 td{
     padding:0;
@@ -70,15 +75,17 @@ td{
     width: 100%;
     text-align: left;
     margin: 0;
-    padding: 4px 6px;
-    border: 1px solid black;
-    border-radius: 0px;
-    cursor: pointer;
-    border-radius:15px;
+    padding: 8px 15px;
+    border: 1px solid gray;
     box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
+    transition:background 0.1s, transform 0.2s;
 }
 
 .btn.active{
-    background-color: orange;
+    background-color: #FF8A65;
     color: white;
 }
