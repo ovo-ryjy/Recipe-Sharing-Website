@@ -10,6 +10,7 @@
 <div class = "center">
 	<form>
 		<input type = "text" id = "homeSearch"><br>
+		<button type = "button">Search</button>
 	</form>
 </div>
 
