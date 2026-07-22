@@ -1,0 +1,70 @@
+/*  CSS 放在 <head>：
+    <head>
+        <link rel="stylesheet" href="../css/mystyle.css">
+    </head>
+
+    因为 CSS 要先加载，避免网页一开始没有样式。
+*/
+
+.search-container{
+    display: flex;
+    margin: 5px 16px;
+    
+}
+
+#searchBox{
+    flex: 1;
+    font-size: medium;
+    padding: 2px 4px;
+}
+
+#searchButton{
+    width: 100px;
+    font-size: medium;
+    padding: 2px 4px;
+    background-color: orange;
+    color: white;
+    border-width: 1px;
+}
+
+#searchButton:active{
+    background-color: rgb(255, 111, 0);
+}
+
+table{
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left;
+}
+th{
+    padding: 4px 4px;
+}
+td{
+    padding:0;
+}
+
+.table-container{
+    display: flex;
+    margin: 5px 16px;
+}
+
+.category,.cookingMethod{
+    flex: 1;
+}
+
+.btn{
+    background-color: white;
+    color: black;
+    width: 100%;
+    text-align: left;
+    margin: 0;
+    padding: 4px 6px;
+    border: 1px solid black;
+    border-radius: 0px;
+    cursor: pointer;
+}
+
+.btn.active{
+    background-color: orange;
+    color: white;
+}
