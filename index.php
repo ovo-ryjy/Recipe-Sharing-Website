@@ -1,16 +1,16 @@
 <html>
 <head>
-	<link rel="stylesheet" href="./styles/style.css">
-	<title>Recipe Sharing</title> <!-->
+	<link rel="stylesheet" href="./css/style.css">
+	<title>Recipe Sharing</title> 
 </head>
 <body>
 	<?php include('includes/header.php');?>
 	
 	<h1 class = "h1_page">Search Recipe</h1><br>
-<div class = "center">
+<div class = "search-container">
 	<form>
-		<input type = "text" id = "homeSearch"><br>
-		<button type = "button">Search</button>
+		<input type = "search" id = "home-search" class = "search-bar"><br>
+		<button type = "button" id = "searchButton">Search</button>
 	</form>
 </div>
 
