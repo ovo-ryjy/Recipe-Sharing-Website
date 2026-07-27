@@ -9,21 +9,24 @@
 	
 	<script src="../js/script.js"></script>
 	
-	<form class = "form-container">
+	<form id = "register-form" class = "form-container">
 		<h2>Register</h2>
 		<label>Username: </label>
 		<input type = "text" name = "username">
+		<div id = "username-error" class = "error"></div>
 		<label>Email: </label>
 		<input type = "text" name = "email">
+		<div id = "email-error" class = "error"></div>
 		<label>Password: <label>
 		<input type = "password" name = "password">
+		<div id = "password-error" class = "error"></div>
 		<label>Comfirm Password: <label>
-		<input type = "password" name = "comfirm_password">
-		<p class = "error-msg">*hi</p>
-		<button>Register</button><br>
+		<input type = "password" name = "comfirm-password">
+		<div id = "comfirm-password-error" class = "error"></div>
+		<button onclick = "validateRegister()">Register</button>
 	</form>
 
 
-
+	<script src="../js/javascript.js"></script>
 </body>
 </html>
