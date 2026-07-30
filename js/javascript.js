@@ -9,7 +9,7 @@
 */
 
 
-//不是为什么他一直重置？？？？？？ 27/7
+//不是为什么他一直重置？？？？？？ 27/7 好吧我修好了 30/7
 function validateRegister(){
 	isValid = true;
 	var form = document.getElementById("register-form");
@@ -48,4 +48,13 @@ function validateRegister(){
 	if(isValid == true){
 		form.submit();
 	}
+}
+
+function validateRegister(){
+	isValid = true;
+	var form = document.getElementById("login-form");
+	
+	document.querySelectorAll("#login-form div").forEach(function(div){
+		div.textContent = "";
+	});
 }

@@ -12,16 +12,16 @@
 	<form id = "register-form" class = "form-container">
 		<h2>Register</h2>
 		<label>Username: </label>
-		<input type = "text" name = "username">
+		<input type = "text" name = "username" required>
 		<div id = "username-error" class = "error"></div>
 		<label>Email: </label>
-		<input type = "text" name = "email">
+		<input type = "text" name = "email" required>
 		<div id = "email-error" class = "error"></div>
 		<label>Password: <label>
-		<input type = "password" name = "password">
+		<input type = "password" name = "password" required>
 		<div id = "password-error" class = "error"></div>
 		<label>Comfirm Password: <label>
-		<input type = "password" name = "comfirm-password">
+		<input type = "password" name = "comfirm-password" required>
 		<div id = "comfirm-password-error" class = "error"></div>
 		<button onclick = "validateRegister()">Register</button>
 	</form>
