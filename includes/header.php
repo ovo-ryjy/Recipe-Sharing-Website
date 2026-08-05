@@ -1,5 +1,7 @@
-<header id = "pageHeader">
-	<h1 class = "titleHeader">Recipe Sharing</h1>
-	<input type = "text" class = "search-bar">
-	<button class = "profile-button"></button>
+<header>
+    <h1 onclick = "location.href = '/Recipe_Sharing_Website/'" class = "logo">Recipe Sharing</h1>
+    <div class = "header-right">
+        <input type = "text" onclick = "location.href = '/Recipe_Sharing_Website/search.html'" placeholder = "Search recipe..." class = "search-bar">
+        <button id = "profileButton" class = "profile-button">👤</button>
+    </div>
 </header>

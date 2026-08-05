@@ -31,7 +31,11 @@ body{
 /* Header */ 
 
 header{
-
+	
+	position:sticky;
+	
+	top:0;
+	
     display:flex;
 
     align-items:center;
@@ -168,136 +172,6 @@ main h2{
 
 }
 
-/* Settings Page */
-
-.settings-container{
-
-    width:80%;
-
-    max-width:600px;
-
-    margin:50px auto;
-
-    display:flex;
-
-    flex-direction:column;
-
-    gap:15px;
-
-}
-
-.setting-item{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    background:white;
-
-    border:none;
-
-    border-radius:15px;
-
-    padding:20px;
-
-    font-size:18px;
-
-    cursor:pointer;
-
-    transition:0.3s;
-
-    box-shadow:0 4px 10px rgba(0,0,0,0.08);
-
-}
-
-.setting-item:hover{
-
-    transform:translateX(8px);
-
-    background:#FFF1EA;
-
-}
-
-.setting-item span{
-
-    font-weight:bold;
-
-}
-
-/* Language Page */
-
-.language-container{
-
-    width:80%;
-    max-width:500px;
-    margin:50px auto;
-
-    background:white;
-
-    padding:30px;
-
-    border-radius:15px;
-
-    box-shadow:0 4px 10px rgba(0,0,0,0.1);
-
-}
-
-.language-container h2{
-
-    margin-bottom:25px;
-
-    text-align:center;
-
-}
-
-.language-option{
-
-    display:block;
-
-    padding:15px 0;
-
-    font-size:18px;
-
-    cursor:pointer;
-
-}
-
-.language-option input{
-
-    margin-right:10px;
-
-}
-
-#saveLanguageButton{
-
-    width:100%;
-
-    margin-top:25px;
-
-    padding:15px;
-
-    background:#FF8A65;
-
-    color:white;
-
-    border:none;
-
-    border-radius:10px;
-
-    cursor:pointer;
-
-    font-size:18px;
-
-}
-
-#saveLanguageButton:hover{
-
-    background:#ff7043;
-
-}
-
 /* Back Button */
 
 .back-button{
@@ -329,30 +203,6 @@ main h2{
     transform:scale(1.1);
 
     background:#FFE5D9;
-
-}
-
-/* Settings Header */
-
-.settings-header{
-
-    display:flex;
-
-    align-items:center;
-
-    background:#FF8A65;
-
-    padding:18px 30px;
-
-}
-
-.settings-header h1{
-
-    color:white;
-
-    font-size:28px;
-
-    margin-left:20px;
 
 }
 
@@ -456,25 +306,10 @@ main h2{
 
 }
 
+/* error message*/
 .error{
 	
 	color:red;
-
-}
-
-.terms-box{
-
-    height:300px;
-
-    overflow-y:auto;
-
-    border:1px solid #ccc;
-
-    padding:20px;
-
-    border-radius:10px;
-
-    line-height:1.8;
 
 }
 

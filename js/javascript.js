@@ -8,8 +8,10 @@
 原因：浏览器会先建立 HTML 元素，然后 JavaScript 才操作它们。
 */
 
-
-//不是为什么他一直重置？？？？？？ 27/7 好吧我修好了 30/7
+/*validateRegister可能要加的东西: 
+- 密码字数限制
+- username不能包含什么字符
+- 检查username/email是否被注册过*/
 function validateRegister(){
 	isValid = true;
 	var form = document.getElementById("register-form");
@@ -35,6 +37,9 @@ function validateRegister(){
 	if(form["password"].value.trim() === ""){
 		document.getElementById("password-error").textContent = "Please enter the password";
 		isValid = false;
+	}else if(form["password"].value.length < 8){
+		document.getElementById("password-error").textContent = "The password should have at least 8 charaters";
+		isValid = false;
 	}
 	
 	if(form["comfirm-password"].value.trim() === ""){
@@ -49,12 +54,27 @@ function validateRegister(){
 		form.submit();
 	}
 }
-
-function validateRegister(){
+/*validateLogin可能要加的东西: 
+- username/email 栏如何同时接收2种不同的variable
+- 密码是否对应正确的帐号*/
+function validateLogin(){
 	isValid = true;
 	var form = document.getElementById("login-form");
 	
 	document.querySelectorAll("#login-form div").forEach(function(div){
 		div.textContent = "";
 	});
+	
+	let emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+	if(form["username-email"].value.trim() === ""){
+		document.getElementById("username-email-error").textContent = "Please enter your username / email";
+		isValid = false;
+	}else{
+		
+	}
+	
+	if(form["password"].value.trim() === ""){
+		document.getElementById("password-error").textContent = "Please enter the password";
+		isValid = false;
+	}
 }
