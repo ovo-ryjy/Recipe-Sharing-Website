@@ -1,10 +1,9 @@
 <html lang = "en">
 <head>
-	<meta charset = "UFT-8">
+	<meta charset = "UTF-8">
 	<meta name = "viewport" content = "width=device-width, initial-scale=1.0">
 	<title>Login</title>
 	<link rel = "stylesheet" href = "../css/style.css">
-	<script></script>
 </head>
 <body>
 
@@ -23,6 +22,6 @@
 	</form>
 	
 
-	<script src = "../js/javascript.js"></script>
+	<script src = "../js/login.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 <html lang = "en">
 <head>
-	<meta charset = "UFT-8">
+	<meta charset = "UTF-8">
 	<meta name = "viewport" content = "width=device-width, initial-scale=1.0">
 	<title>Register</title>
 	<link rel = "stylesheet" href = "../css/style.css">
@@ -9,9 +9,11 @@
 
 	<?php include('../includes/header.php');?>
 	
-	<script src="../js/script.js"></script>
+	<?php
+	if($_SERVER['REQUEST_METHOD'] != 'POST'){
+	?>
 	
-	<form id = "register-form" class = "form-container">
+	<form id = "register-form" class = "form-container" method = "post" novalidate>
 		<h2>Register</h2>
 		<label>Username: </label>
 		<input type = "text" name = "username" required>
@@ -20,15 +22,51 @@
 		<input type = "text" name = "email" required>
 		<div id = "email-error" class = "error"></div>
 		<label>Password: <label>
-		<input type = "password" name = "password" min = 8 required>
+		<input type = "password" name = "password" required>
 		<div id = "password-error" class = "error"></div>
-		<label>Comfirm Password: <label>
-		<input type = "password" name = "comfirm-password" required>
-		<div id = "comfirm-password-error" class = "error"></div>
-		<button onclick = "validateRegister()">Register</button>
+		<label>Confirm Password: <label>
+		<input type = "password" name = "confirm-password" required>
+		<div id = "confirm-password-error" class = "error"></div>
+		<button type = "submit">Register</button>
 	</form>
+	
+	<?php
+	}else{
+		$username = $_POST['username'];
+		$email = $_POST['email'];
+		$password = $_POST['password'];
+		$confirm_password = $_POST['confirm-password'];
+		
+		if($username !== '' && $email !== '' && $password !== '' && $confirm_password !== '' && $password === $confirm_password){
+			$dbHost = 'localhost';
+			$dbUser = 'root';
+			$dbPass = '';
+			$dbName = 'recipe_db';
+			$port = 3308;
+			$conn = mysqli_connect($dbHost, $dbUser, $dbPass, $dbName, $port);
+			
+			if(!$conn){
+				die('Cloud not connect to database: ' . mysqli_connect_error());
+			}else{
+				$sql = "INSERT INTO users(username, email, password) VALUES ('$username','$email','$password');";
+				
+				if(mysqli_query($conn, $sql)){
+					mysqli_close($conn);
+					echo "<script>
+						alert('Success Registration. ');
+						window.location.href = '../login/index.php';
+						</script>";
+					exit();
+					
+				}else{
+					echo "<script>alert('Fail to register. Please try again. ');</script>";
+					mysqli_close($conn);
+				}
+			}
+		}
+	}
+	?>
 
-
-	<script src = "../js/javascript.js"></script>
+	<script src = "../js/register.js"></script>
 </body>
 </html>
