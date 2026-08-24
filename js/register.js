@@ -1,7 +1,7 @@
 /*validateRegister可能要加的东西: 
 - 密码字数限制
 - username不能包含什么字符
-- 检查username/email是否被注册过*/
+*/
 
 let register_form = document.getElementById("register-form");
 
@@ -17,8 +17,12 @@ if(register_form){
 			div.textContent = "";
 		});
 		
+		let usernamePattern = /^[a-zA-Z0-9_]+$/;
 		if(form["username"].value.trim() === ""){
 			document.getElementById("username-error").textContent = "Please enter your username";
+			isValid = false;
+		}}else if(!usernamePattern.test(form["username"].value)){
+			document.getElementById("username-error").textContent = "Username should only contain letters, numbers and underscore. ";
 			isValid = false;
 		}
 		

@@ -82,6 +82,24 @@ header{
 
 }
 
+/* Home Page */
+
+.container {
+	
+	height: 200px;
+	
+	display: flex;
+	
+	flex-direction: column;
+	
+	justify-content: center;
+	
+	align-items: center;
+	
+	gap: 10px;
+
+}
+
 #home-search{
 	
 	width:500px;
@@ -352,3 +370,4 @@ body{
     }
 
 }
+
