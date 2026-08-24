@@ -1,7 +1,10 @@
-/*validateRegister可能要加的东西: 
-- 密码字数限制
-- username不能包含什么字符
-*/
+/*================================================================================================================
+This javascript is use for register page, 
+to validate user inputs(username, email, password, comfirm password),
+and display error messages if have any invalid input.
+(not including checking is the database have stored data that include any same inputs (username, email, password), 
+this has been implemented on php in register/index.php)
+================================================================================================================*/
 
 let register_form = document.getElementById("register-form");
 
@@ -19,9 +22,9 @@ if(register_form){
 		
 		let usernamePattern = /^[a-zA-Z0-9_]+$/;
 		if(form["username"].value.trim() === ""){
-			document.getElementById("username-error").textContent = "Please enter your username";
+			document.getElementById("username-error").textContent = "Please enter your username. ";
 			isValid = false;
-		}}else if(!usernamePattern.test(form["username"].value)){
+		}else if(!usernamePattern.test(form["username"].value)){
 			document.getElementById("username-error").textContent = "Username should only contain letters, numbers and underscore. ";
 			isValid = false;
 		}

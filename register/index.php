@@ -13,7 +13,8 @@
 		
 		if($username !== '' && preg_match('/^[a-zA-Z0-9_]+$/', $username) && 
 			$email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL) && 
-			$password !== '' && $confirm_password !== '' && $password === $confirm_password
+			$password !== '' && strlen($password) >= 8 && 
+			$confirm_password !== '' && $password === $confirm_password
 		){
 			$dbHost = 'localhost';
 			$dbUser = 'root';

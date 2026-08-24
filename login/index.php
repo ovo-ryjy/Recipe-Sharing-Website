@@ -12,7 +12,8 @@
 		}
 		$password = $_POST['password'];
 		
-		if(($username !== '' || $email !== '') && $password !== ''){
+		if(($username !== '' || $email !== '') && 
+		$password !== '' && strlen($password) >= 8){
 			$dbHost = 'localhost';
 			$dbUser = 'root';
 			$dbPass = '';
@@ -32,9 +33,13 @@
 				$result = mysqli_query($conn, $query);
 				
 				if(mysqli_num_rows($result) === 1){
+					$_SESSION['username'] = $username;
+					$_SESSION['email'] = $email;
 					
-					
-					header('Location: ../home/index.php');
+					echo "<script>
+							alert('Login Successfully. ');
+							window.location.href = '../home/index.php';
+							</script>";
 					exit();
 				}else{
 					$login_error = 'Invalid username/email or password';
