@@ -2,7 +2,7 @@
 -- DATABASE INITIALISATION
 -- =====================================
 DROP DATABASE IF EXISTS recipe_db;
-CREATE DATABASE recipe_db;
+CREATE DATABASE recipe_db CHARACTER SET utf8 COLLATE utf8_general_ci;
 USE recipe_db;
 
 -- =====================================
