@@ -24,7 +24,7 @@
 			$conn = mysqli_connect($dbHost, $dbUser, $dbPass, $dbName, $port);
 			
 			if(!$conn){
-				die('Cloud not connect to database: ' . mysqli_connect_error());
+				die('Could not connect to database: ' . mysqli_connect_error());
 			}else{
 				$checkUsername = "SELECT * FROM users WHERE username = '$username';";
 				$checkEmail = "SELECT * FROM users WHERE email = '$email';";

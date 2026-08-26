@@ -1,3 +1,7 @@
+<?php
+	session_start();
+?>
+
 <html lang = "en">
 <head>
 	<meta charset = "UTF-8">
@@ -15,7 +19,7 @@
 
 <div class = "container" id = "recommand-container">
 	<h1>Recommanded Recipes</h1>
-	<div class = "container" id = "recommand-post-container"></div> <!--display the simple post--->
+	<div class = "container" id = "recommand-post-container"></div> <!--display the Recipe post--->
 </div>
 
 <script src = "../js/recommand.js"></script>
