@@ -126,7 +126,7 @@ CREATE TABLE star (
 
     recipe_id INT NOT NULL,
 
-    rated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    star_at DATETIME DEFAULT CURRENT_TIMESTAMP,
 
     PRIMARY KEY (user_id, recipe_id),
 
