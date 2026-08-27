@@ -106,6 +106,27 @@ header{
 	
 }
 
+/* Recommand Post*/
+
+.recommand-post{
+	
+}
+
+.recommand-post-btn{
+	background: transparent;
+	border: none;
+	font-size: 30px;
+	cursor: pointer;
+}
+
+#like-btn{
+	color: rgb(255,138,101);
+}
+
+#favorite-btn{
+	color: rgb(255, 193, 7);
+}
+
 /* Profile Button */
 
 .profile-button{

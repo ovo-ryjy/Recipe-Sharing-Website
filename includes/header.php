@@ -1,5 +1,4 @@
 <?php
-	session_start();
 	if(isset($_SESSION['username']) || isset($_SESSION['email'])){
 		$profile_link = "../profile/index.php";
 	}else{
