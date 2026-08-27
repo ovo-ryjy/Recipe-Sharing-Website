@@ -11,17 +11,12 @@
 
 /* Hide scrollbar but still allow scrolling */
 html,body{
-
     scrollbar-width:none;
-
     -ms-overflow-style:none;
-
 }
 
 body::-webkit-scrollbar{
-
     display:none;
-
 }
 
 
@@ -30,14 +25,11 @@ body::-webkit-scrollbar{
 ===================================== */
 
 body{
-
     font-family:
         Arial,
         Helvetica,
         sans-serif;
-
     background:#FFF8F2;
-
     color:#333;
 }
 
@@ -48,116 +40,74 @@ body{
 ===================================== */
 
 .post-header{
-
     position:fixed;
-
     color:white;
-
     width:100%;
-
     height:60px;
-
     display:grid;
-
     grid-template-columns:
         1fr
         1fr;
-
     align-items:center;
-
     background:#FF8A65;
-
     padding:
         10px
         14px;
-
     box-shadow:
         0
         2px
         8px
-        rgba(31, 15, 15, 0.45);
-
+        rgba(0, 0, 0, 0.296);
     z-index:1000;
 }
 
 /* LEFT */
 .post-header .back-button{
-
     justify-self:start;
-
 }
 
 /* RIGHT */
 .header-post-button{
-
     font-size:20px;
-
     font-weight: bold;
-
     justify-self:end;
-
     border:none;
-
     background:white;
-
     color:#FF8A65;
-
     padding:
         8px
         14px;
-
     border-radius:16px;
-
     cursor:pointer;
-
     transition:0.1s;
-
 }
 
 .header-post-button:hover{
-
     background:#FFF1EA;
-
     transform:scale(1.01);
-    
 }
 
 
 /*
    BACK BUTTON
 */
-
 .back-button{
-
     width:38px;
-
     height:38px;
-
     display:flex;
-
     justify-content:center;
-
     align-items:center;
-
     text-decoration:none;
-
     border-radius:50%;
-
     background:white;
-
     color:#FF8A65;
-
     font-size:20px;
-
     font-weight:bold;
-
     transition:0.1s;
 }
 
 .back-button:hover{
-
     transform:scale(1.03);
-
     background:#FFE5D9;
 }
 
@@ -167,12 +117,9 @@ body{
 ===================================== */
 
 main{
-
     padding:
-
         25px
         10px;
-
 }
 
 
@@ -181,27 +128,18 @@ main{
 ===================================== */
 
 #recipeForm{
-
     width:85%;
-
     max-width:700px;
-
     margin:auto;
-
     background:white;
-
     border-radius:18px;
-
     padding:35px;
-
     box-shadow:
         0
         10px
         25px
         rgba(0,0,0,0.08);
-
 }
-
 
 
 /* =====================================
@@ -209,20 +147,14 @@ main{
 ===================================== */
 
 .form-section{
-
     margin-bottom:35px;
-
 }
 
 
 .form-section h2{
-
     margin-bottom:5px;
-
     font-size:20px;
-
 }
-
 
 
 /* =====================================
