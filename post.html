@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Share Recipe</title>
+
+    <link rel="stylesheet" href="css/post.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================
+     POST HEADER
+===================================== -->
+
+<header class="post-header">
+
+    <!-- LEFT -->
+    <a
+        href="index.php"
+        class="back-button"
+    >
+    ✕
+    </a>
+
+    <!-- RIGHT -->
+    <button
+        type="submit"
+        form="recipeForm"
+        class="header-post-button"
+    >
+    Post Recipe
+    </button>
+
+
+</header>
+
+
+
+<!-- =====================================
+     MAIN
+===================================== -->
+
+<main>
+
+
+    <form
+        id="recipeForm"
+        action="submit_recipe.php"
+        method="POST"
+        enctype="multipart/form-data"
+    >
+
+
+        <!-- USER ID -->
+
+        <input
+            type="hidden"
+            name="user_id"
+            value="<?php echo $user_id; ?>"
+        >
+
+
+
+        <!-- =====================================
+             IMAGE
+        ===================================== -->
+
+        <section class="form-section">
+
+
+            <h2>
+                Photos
+            </h2>
+
+
+            <label
+                class="image-upload"
+            >
+
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    name="images[]"
+                    accept="image/*"
+                    multiple
+                >
+
+
+                <span class="plus-icon">
+                    +
+                </span>
+
+
+                <span>
+                    Add Photos
+                </span>
+
+
+            </label>
+
+
+
+            <div
+                id="imagePreview"
+                class="image-preview"
+            >
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================
+             RECIPE NAME
+        ===================================== -->
+
+        <section class="form-section">
+
+
+            <label>
+                Recipe Name
+            </label>
+
+
+            <input
+                type="text"
+                name="recipe_name"
+                placeholder="Enter recipe name"
+                required
+            >
+
+
+        </section>
+
+
+
+        <!-- =====================================
+             CATEGORY
+        ===================================== -->
+
+        <section class="form-section">
+
+
+            <h2>
+                Category
+            </h2>
+
+
+            <p class="optional-text">
+                Optional
+            </p>
+
+
+            <div
+                class="option-group"
+                id="categoryGroup"
+            >
+
+
+                <button
+                    type="button"
+                    class="option-button"
+                    data-value="Rice"
+                >
+                    Rice
+                </button>
+
+
+                <button
+                    type="button"
+                    class="option-button"
+                    data-value="Noodles"
+                >
+                    Noodles
+                </button>
+
+
+                <button
+                    type="button"
+                    class="option-button"
+                    data-value="Meat"
+                >
+                    Meat
+                </button>
+
+
+                <button
+                    type="button"
+                    class="option-button"
+                    data-value="Vegetable"
+                >
+                    Vegetable
+                </button>
+
+
+                <button
+                    type="button"
+                    class="option-button"
+                    data-value="Dessert"
+                >
+                    Dessert
+                </button>
+
+
+                <button
+                    type="button"
+                    class="option-button"
+                    data-value="Beverage"
+                >
+                    Beverage
+                </button>
+
+
+            </div>
+
+
+
+            <!-- Selected value -->
+
+            <input
+                type="hidden"
+                name="category"
+                id="categoryInput"
+                value=""
+            >
+
+
+        </section>
+
+
+
+        <!-- =====================================
+             COOKING METHOD
+        ===================================== -->
+
+        <section class="form-section">
+
+
+            <h2>
+                Cooking Method
+            </h2>
+
+
+            <p class="optional-text">
+                Optional
+            </p>
+
+
+            <div
+                class="option-group"
+                id="methodGroup"
+            >
+
+
+                <button
+                    type="button"
+                    class="option-button"
+                    data-value="Fry"
+                >
+                    Fry
+                </button>
+
+
+                <button
+                    type="button"
+                    class="option-button"
+                    data-value="Deep Fry"
+                >
+                    Deep Fry
+                </button>
+
+
+                <button
+                    type="button"
+                    class="option-button"
+                    data-value="Steam"
+                >
+                    Steam
+                </button>
+
+
+                <button
+                    type="button"
+                    class="option-button"
+                    data-value="Boil"
+                >
+                    Boil
+                </button>
+
+
+                <button
+                    type="button"
+                    class="option-button"
+                    data-value="Bake"
+                >
+                    Bake
+                </button>
+
+
+                <button
+                    type="button"
+                    class="option-button"
+                    data-value="Blend"
+                >
+                    Blend
+                </button>
+
+
+            </div>
+
+
+
+            <!-- Selected value -->
+
+            <input
+                type="hidden"
+                name="cooking_method"
+                id="methodInput"
+                value=""
+            >
+
+
+        </section>
+
+
+
+        <!-- =====================================
+             INGREDIENTS
+        ===================================== -->
+
+        <section class="form-section">
+
+
+            <div class="ingredient-header">
+
+
+                <div>
+
+                    <h2>
+                        Ingredients
+                    </h2>
+
+                    <p class="optional-text">
+                        Add ingredient and amount
+                    </p>
+
+                </div>
+
+
+
+                <button
+                    type="button"
+                    id="addIngredient"
+                    class="add-ingredient-button"
+                >
+                    + Add
+                </button>
+
+
+            </div>
+
+
+
+            <div
+                id="ingredientContainer"
+            >
+
+
+                <!-- FIRST ROW -->
+
+                <div class="ingredient-row">
+
+
+                    <input
+                        type="text"
+                        name="ingredient_name[]"
+                        placeholder="Ingredient"
+                    >
+
+
+                    <input
+                        type="text"
+                        name="amount[]"
+                        placeholder="Amount"
+                    >
+
+
+                    <button
+                        type="button"
+                        class="remove-ingredient"
+                    >
+                        ×
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================
+             COOKING STEPS
+        ===================================== -->
+
+        <section class="form-section">
+
+
+            <label>
+                Cooking Steps
+            </label>
+
+
+            <textarea
+                name="step"
+                placeholder="Write your cooking steps here..."
+                required
+            ></textarea>
+
+
+        </section>
+
+
+    </form>
+
+
+</main>
+
+
+
+<script src="post.js"></script>
+
+
+</body>
+
+</html>
