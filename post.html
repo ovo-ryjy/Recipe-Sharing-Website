@@ -44,7 +44,6 @@
     Post Recipe
     </button>
 
-
 </header>
 
 
@@ -80,16 +79,13 @@
 
         <section class="form-section">
 
-
             <h2>
                 Photos
             </h2>
 
-
             <label
                 class="image-upload"
             >
-
 
                 <input
                     type="file"
@@ -99,20 +95,11 @@
                     multiple
                 >
 
-
                 <span class="plus-icon">
                     +
                 </span>
 
-
-                <span>
-                    Add Photos
-                </span>
-
-
             </label>
-
-
 
             <div
                 id="imagePreview"
@@ -120,9 +107,7 @@
             >
             </div>
 
-
         </section>
-
 
 
         <!-- =====================================
@@ -131,11 +116,9 @@
 
         <section class="form-section">
 
-
-            <label>
+            <h2>
                 Recipe Name
-            </label>
-
+            </h2>
 
             <input
                 type="text"
@@ -144,9 +127,7 @@
                 required
             >
 
-
         </section>
-
 
 
         <!-- =====================================
@@ -155,93 +136,76 @@
 
         <section class="form-section">
 
-
             <h2>
                 Category
             </h2>
 
-
             <p class="optional-text">
                 Optional
             </p>
-
 
             <div
                 class="option-group"
                 id="categoryGroup"
             >
 
-
                 <button
                     type="button"
-                    class="option-button"
-                    data-value="Rice"
+                    class="btn"
+                    onclick="selectCategory(this)"
                 >
                     Rice
                 </button>
 
-
                 <button
                     type="button"
-                    class="option-button"
-                    data-value="Noodles"
+                    class="btn"
+                    onclick="selectCategory(this)"
                 >
                     Noodles
                 </button>
 
-
                 <button
                     type="button"
-                    class="option-button"
-                    data-value="Meat"
+                    class="btn"
+                    onclick="selectCategory(this)"
                 >
                     Meat
                 </button>
 
-
                 <button
                     type="button"
-                    class="option-button"
-                    data-value="Vegetable"
+                    class="btn"
+                    onclick="selectCategory(this)"
                 >
                     Vegetable
                 </button>
 
-
                 <button
                     type="button"
-                    class="option-button"
-                    data-value="Dessert"
+                    class="btn"
+                    onclick="selectCategory(this)"
                 >
                     Dessert
                 </button>
 
-
                 <button
                     type="button"
-                    class="option-button"
-                    data-value="Beverage"
+                    class="btn"
+                    onclick="selectCategory(this)"
                 >
                     Beverage
                 </button>
 
-
             </div>
 
-
-
             <!-- Selected value -->
-
             <input
                 type="hidden"
                 name="category"
-                id="categoryInput"
-                value=""
             >
 
-
         </section>
-
 
 
         <!-- =====================================
@@ -250,93 +214,76 @@
 
         <section class="form-section">
 
-
             <h2>
                 Cooking Method
             </h2>
 
-
             <p class="optional-text">
                 Optional
             </p>
-
 
             <div
                 class="option-group"
                 id="methodGroup"
             >
 
-
                 <button
                     type="button"
-                    class="option-button"
-                    data-value="Fry"
+                    class="btn"
+                    onclick="selectCookingMethod(this)"
                 >
                     Fry
                 </button>
 
-
                 <button
                     type="button"
-                    class="option-button"
-                    data-value="Deep Fry"
+                    class="btn"
+                    onclick="selectCookingMethod(this)"
                 >
                     Deep Fry
                 </button>
 
-
                 <button
                     type="button"
-                    class="option-button"
-                    data-value="Steam"
+                    class="btn"
+                    onclick="selectCookingMethod(this)"
                 >
                     Steam
                 </button>
 
-
                 <button
                     type="button"
-                    class="option-button"
-                    data-value="Boil"
+                    class="btn"
+                    onclick="selectCookingMethod(this)"
                 >
                     Boil
                 </button>
 
-
                 <button
                     type="button"
-                    class="option-button"
-                    data-value="Bake"
+                    class="btn"
+                    onclick="selectCookingMethod(this)"
                 >
                     Bake
                 </button>
 
-
                 <button
                     type="button"
-                    class="option-button"
-                    data-value="Blend"
+                    class="btn"
+                    onclick="selectCookingMethod(this)"
                 >
                     Blend
                 </button>
 
-
             </div>
 
-
-
             <!-- Selected value -->
-
             <input
                 type="hidden"
-                name="cooking_method"
-                id="methodInput"
-                value=""
+                name="cookingMethod"
             >
 
-
         </section>
-
 
 
         <!-- =====================================

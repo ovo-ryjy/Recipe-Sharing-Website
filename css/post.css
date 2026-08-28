@@ -52,7 +52,7 @@ body{
     background:#FF8A65;
     padding:
         10px
-        14px;
+        20px;
     box-shadow:
         0
         2px
@@ -118,8 +118,9 @@ body{
 
 main{
     padding:
-        25px
-        10px;
+        45px
+        18px
+        20px;
 }
 
 
@@ -128,8 +129,7 @@ main{
 ===================================== */
 
 #recipeForm{
-    width:85%;
-    max-width:700px;
+    width:100%;
     margin:auto;
     background:white;
     border-radius:18px;
@@ -141,7 +141,6 @@ main{
         rgba(0,0,0,0.08);
 }
 
-
 /* =====================================
    FORM SECTION
 ===================================== */
@@ -150,9 +149,8 @@ main{
     margin-bottom:35px;
 }
 
-
 .form-section h2{
-    margin-bottom:5px;
+    margin-bottom:10px;
     font-size:20px;
 }
 
@@ -170,25 +168,6 @@ main{
     margin-bottom:15px;
 
 }
-
-
-
-/* =====================================
-   LABEL
-===================================== */
-
-.form-section label{
-
-    display:block;
-
-    margin-bottom:10px;
-
-    font-size:17px;
-
-    font-weight:bold;
-
-}
-
 
 
 /* =====================================
@@ -211,9 +190,9 @@ main{
 
     border-radius:10px;
 
-    font-size:16px;
+    font-size:18px;
 
-    transition:0.3s;
+    transition:0.1s;
 
 }
 
@@ -254,58 +233,35 @@ main{
 ===================================== */
 
 .image-upload{
-
     width:150px;
-
     height:150px;
-
     display:flex;
-
     flex-direction:column;
-
     justify-content:center;
-
     align-items:center;
-
     border:
-
         2px
         dashed
         #FF8A65;
-
     border-radius:15px;
-
     cursor:pointer;
-
     color:#FF8A65;
-
-    transition:0.3s;
+    transition:0.1s;
 
 }
-
 
 .image-upload:hover{
-
     background:#FFF1EA;
-
 }
-
 
 .image-upload input{
-
     display:none;
-
 }
-
 
 .plus-icon{
-
-    font-size:40px;
-
-    margin-bottom:8px;
-
+    font-size:100px;
+    padding:30px;
 }
-
 
 
 /* =====================================
@@ -351,74 +307,42 @@ main{
 ===================================== */
 
 .option-group{
-
     display:flex;
-
     flex-wrap:wrap;
-
     gap:12px;
-
 }
-
-
 
 /* BUTTON */
-
-.option-button{
-
+.btn{
     padding:
-
         10px
         18px;
-
     border:none;
-
     border-radius:20px;
-
     background:#FFF1EA;
-
     color:#555;
-
     font-size:15px;
-
     cursor:pointer;
-
-    transition:0.3s;
-
+    transition:0.1s;
 }
-
-
 
 /* HOVER */
-
-.option-button:hover{
-
+.btn:hover{
     transform:
-        translateY(-2px);
-
+        translateY(-0.6px);
     background:#FFE5D9;
-
 }
 
-
-
 /* SELECTED */
-
-.option-button.selected{
-
+.btn.active{
     background:#FF8A65;
-
     color:white;
-
     box-shadow:
-
         0
         4px
         10px
         rgba(255,138,101,0.35);
-
 }
-
 
 
 /* =====================================
@@ -571,13 +495,6 @@ main{
    MOBILE
 ===================================== */
 
-#recipeForm{
-
-    width:100%;
-
-    padding:22px;
-
-}
 
 
 .ingredient-row{

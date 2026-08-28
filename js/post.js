@@ -1,96 +1,50 @@
 // =====================================
-// CATEGORY TOGGLE
+// CATEGORY & COOKING METHOD TOGGLE
 // =====================================
 
-function setupToggleGroup(groupId, inputId) {
+function selectCategory(button){
 
-    const group =
-        document.getElementById(groupId);
-
-    const hiddenInput =
-        document.getElementById(inputId);
-
-    const buttons =
-        group.querySelectorAll(".option-button");
+    let group = button.closest("option-group");
+    let buttons = group.querySelectorAll(".btn");
 
 
-    buttons.forEach(function(button) {
+    if(button.classList.contains("active")){
+        button.classList.remove("active");
 
+        document.getElementsByName('category').value.value = "";
+    }
+    else{
+        buttons.forEach(function(btn){
+            btn.classList.remove("active");
+        });
 
-        button.addEventListener(
-            "click",
-            function() {
+        button.classList.add("active");
 
-
-                // Click selected button again
-                // → unselect
-
-                if (
-                    button.classList.contains("selected")
-                ) {
-
-                    button.classList.remove(
-                        "selected"
-                    );
-
-                    hiddenInput.value = "";
-
-                    return;
-
-                }
-
-
-                // Remove other selections
-
-                buttons.forEach(
-                    function(otherButton) {
-
-                        otherButton.classList.remove(
-                            "selected"
-                        );
-
-                    }
-                );
-
-
-                // Select current button
-
-                button.classList.add(
-                    "selected"
-                );
-
-
-                // Save value
-
-                hiddenInput.value =
-                    button.dataset.value;
-
-
-            }
-        );
-
-
-    });
-
+        document.getElementsByName('category').value = button.innerText;
+    }
 }
 
+function selectCookingMethod(button){
+
+    let group = button.closest("option-group");
+    let buttons = group.querySelectorAll(".btn");
 
 
-// =====================================
-// INITIALIZE TOGGLE GROUPS
-// =====================================
+    if(button.classList.contains("active")){
+        button.classList.remove("active");
 
-setupToggleGroup(
-    "categoryGroup",
-    "categoryInput"
-);
+        document.getElementsByName('cookingMethod').value = "";
+    }
+    else{
+        buttons.forEach(function(btn){
+            btn.classList.remove("active");
+        });
 
+        button.classList.add("active");
 
-setupToggleGroup(
-    "methodGroup",
-    "methodInput"
-);
-
+        document.getElementsByName('cookingMethod').value = button.innerText;
+    }
+}
 
 
 // =====================================
