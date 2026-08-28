@@ -17,7 +17,7 @@ function selectCategory(button){
     if(button.classList.contains("active")){
         button.classList.remove("active");
 
-        document.getElementById('categoryInput').value = "";
+        document.getElementsByName('category').value = "";
     }
     else{
         buttons.forEach(function(btn){
@@ -48,6 +48,6 @@ function selectCookingMethod(button){
 
         button.classList.add("active");
 
-        document.getElementById('cookingMethodInput').value = button.innerText;
+        document.getElementsByName('cookingMethod').value = button.innerText;
     }
 }
