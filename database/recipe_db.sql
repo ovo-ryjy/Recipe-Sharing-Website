@@ -118,22 +118,18 @@ CREATE TABLE comments (
 );
 
 -- =====================================
--- 7. Ratings Table
+-- 7. Star Table
 -- =====================================
-CREATE TABLE ratings (
+CREATE TABLE star (
 
     user_id INT NOT NULL,
 
     recipe_id INT NOT NULL,
 
-    rating INT NOT NULL,
-
-    rated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    star_at DATETIME DEFAULT CURRENT_TIMESTAMP,
 
     PRIMARY KEY (user_id, recipe_id),
-
-    CHECK (rating BETWEEN 1 AND 5),
-
+    
     FOREIGN KEY (user_id)
         REFERENCES users(user_id)
         ON DELETE CASCADE,
