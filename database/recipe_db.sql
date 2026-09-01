@@ -2,7 +2,7 @@
 -- DATABASE INITIALISATION
 -- =====================================
 DROP DATABASE IF EXISTS recipe_db;
-CREATE DATABASE recipe_db;
+CREATE DATABASE recipe_db CHARACTER SET utf8 COLLATE utf8_general_ci;
 USE recipe_db;
 
 -- =====================================
@@ -129,7 +129,7 @@ CREATE TABLE star (
     star_at DATETIME DEFAULT CURRENT_TIMESTAMP,
 
     PRIMARY KEY (user_id, recipe_id),
-
+    
     FOREIGN KEY (user_id)
         REFERENCES users(user_id)
         ON DELETE CASCADE,
@@ -144,9 +144,9 @@ CREATE TABLE star (
 -- =====================================
 CREATE TABLE likes (
 
-    user_id INT NOT NULL,
+    user_id INT,
 
-    recipe_id INT NOT NULL,
+    recipe_id INT,
 
     liked_at DATETIME DEFAULT CURRENT_TIMESTAMP,
 
