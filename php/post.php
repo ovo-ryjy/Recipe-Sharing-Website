@@ -45,8 +45,8 @@ $category =
     $_POST["category"] ?? null;
 
 
-$cooking_method =
-    $_POST["cooking_method"] ?? null;
+$cookingMethod =
+    $_POST["cookingMethod"] ?? null;
 
 
 $step =
@@ -134,7 +134,7 @@ try {
 
         $category,
 
-        $cooking_method,
+        $cookingMethod,
 
         $step,
 
@@ -158,35 +158,33 @@ try {
 
 
     // =====================================
-    // UPLOAD IMAGES
+    // UPLOAD MULTIPLE IMAGES
     // =====================================
 
     if (
 
-        isset(
-            $_FILES["images"]
-        )
+        isset($_FILES["images"])
 
         &&
 
-        !empty(
-            $_FILES["images"]["name"][0]
-        )
+        !empty($_FILES["images"]["name"][0])
 
     ) {
 
 
         $upload_folder =
-            "uploads/";
+            "../images/";
 
 
-        // Create folder if not exists
-
+        // Create uploads folder
         if (
+
             !is_dir(
                 $upload_folder
             )
+
         ) {
+
 
             mkdir(
 
@@ -201,6 +199,24 @@ try {
         }
 
 
+        // Allowed image types
+
+        $allowed_extensions = [
+
+            "jpg",
+
+            "jpeg",
+
+            "png",
+
+            "gif",
+
+            "webp"
+
+        ];
+
+
+        // Loop through all uploaded images
 
         foreach (
 
@@ -213,38 +229,75 @@ try {
         ) {
 
 
+            // Skip upload errors
+
+            if (
+
+                $_FILES["images"]["error"][$key]
+
+                !==
+
+                UPLOAD_ERR_OK
+
+            ) {
+
+                continue;
+
+            }
+
+
             $temporary_name =
 
-                $_FILES["images"]
-                ["tmp_name"]
-                [$key];
+                $_FILES["images"]["tmp_name"][$key];
 
 
-
-            // Create unique file name
+            // Get file extension
 
             $extension =
 
-                pathinfo(
+                strtolower(
 
-                    $image_name,
+                    pathinfo(
 
-                    PATHINFO_EXTENSION
+                        $image_name,
+
+                        PATHINFO_EXTENSION
+
+                    )
 
                 );
 
 
+            // Check extension
+
+            if (
+
+                !in_array(
+
+                    $extension,
+
+                    $allowed_extensions
+
+                )
+
+            ) {
+
+                continue;
+
+            }
+
+
+            // Generate unique file name
+
             $new_image_name =
 
-                uniqid()
+                uniqid(
 
-                .
+                    "recipe_",
 
-                "_"
+                    true
 
-                .
-
-                time()
+                )
 
                 .
 
@@ -253,7 +306,6 @@ try {
                 .
 
                 $extension;
-
 
 
             $image_path =
@@ -265,8 +317,7 @@ try {
                 $new_image_name;
 
 
-
-            // Move image
+            // Move image to uploads folder
 
             if (
 
@@ -281,26 +332,31 @@ try {
             ) {
 
 
-                // Insert image into database
+                // Insert image record
 
                 $image_sql = "
 
                     INSERT INTO recipe_images
 
                     (
+
                         recipe_id,
+
                         image_path
+
                     )
 
                     VALUES
 
                     (
+
                         ?,
+
                         ?
+
                     )
 
                 ";
-
 
 
                 $image_stmt =
@@ -310,7 +366,6 @@ try {
                         $image_sql
 
                     );
-
 
 
                 $image_stmt->bind_param(
@@ -324,9 +379,7 @@ try {
                 );
 
 
-
                 $image_stmt->execute();
-
 
 
                 $image_stmt->close();
@@ -336,7 +389,6 @@ try {
         }
 
     }
-
 
 
 

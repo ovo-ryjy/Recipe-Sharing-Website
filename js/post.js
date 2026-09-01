@@ -1,17 +1,34 @@
 // =====================================
 // CATEGORY & COOKING METHOD TOGGLE
 // =====================================
+/*
+    JavaScript 要这样：
+    document.getElementsByName("category")[0].value
+
+    因为：
+    document.getElementsByName("category")
+    返回的是一个 集合（NodeList / HTMLCollection）。
+
+    即使页面只有一个：
+    <input name="category">
+
+    JavaScript 仍然把它当成可能有多个元素：
+
+    document.getElementsByName("category")[0]
+
+    所以必须 [0]。
+*/
 
 function selectCategory(button){
 
-    let group = button.closest("option-group");
+    let group = button.closest(".option-group");
     let buttons = group.querySelectorAll(".btn");
 
 
     if(button.classList.contains("active")){
         button.classList.remove("active");
 
-        document.getElementsByName('category').value.value = "";
+        document.getElementsByName('category')[0].value = "";
     }
     else{
         buttons.forEach(function(btn){
@@ -20,20 +37,20 @@ function selectCategory(button){
 
         button.classList.add("active");
 
-        document.getElementsByName('category').value = button.innerText;
+        document.getElementsByName('category')[0].value = button.innerText;
     }
 }
 
 function selectCookingMethod(button){
 
-    let group = button.closest("option-group");
+    let group = button.closest(".option-group");
     let buttons = group.querySelectorAll(".btn");
 
 
     if(button.classList.contains("active")){
         button.classList.remove("active");
 
-        document.getElementsByName('cookingMethod').value = "";
+        document.getElementsByName('cookingMethod')[0].value = "";
     }
     else{
         buttons.forEach(function(btn){
@@ -42,7 +59,7 @@ function selectCookingMethod(button){
 
         button.classList.add("active");
 
-        document.getElementsByName('cookingMethod').value = button.innerText;
+        document.getElementsByName('cookingMethod')[0].value = button.innerText;
     }
 }
 
@@ -161,7 +178,7 @@ ingredientContainer.addEventListener(
 
 
 // =====================================
-// IMAGE PREVIEW
+// MULTIPLE IMAGE UPLOAD & PREVIEW
 // =====================================
 
 const imageInput =
@@ -176,63 +193,190 @@ const imagePreview =
     );
 
 
+// Store all selected images
+
+let selectedImages = [];
+
+
+// =====================================
+// SELECT IMAGES
+// =====================================
 
 imageInput.addEventListener(
     "change",
-    function() {
+    function () {
 
 
-        imagePreview.innerHTML = "";
+        const newImages =
+            Array.from(
+                imageInput.files
+            );
 
 
-        const files =
-            imageInput.files;
+        newImages.forEach(
+            function (file) {
 
 
-        for (
-            let i = 0;
-            i < files.length;
-            i++
-        ) {
+                if (
+
+                    file.type.startsWith(
+                        "image/"
+                    )
+
+                ) {
 
 
-            const file =
-                files[i];
-
-
-            const reader =
-                new FileReader();
-
-
-            reader.onload =
-                function(event) {
-
-
-                    const image =
-                        document.createElement(
-                            "img"
-                        );
-
-
-                    image.src =
-                        event.target.result;
-
-
-                    imagePreview.appendChild(
-                        image
+                    selectedImages.push(
+                        file
                     );
 
 
-                };
+                }
 
 
-            reader.readAsDataURL(
+            }
+        );
+
+
+        displayImages();
+
+
+        updateImageInput();
+
+
+    }
+);
+
+
+// =====================================
+// DISPLAY IMAGES
+// =====================================
+
+function displayImages() {
+
+
+    imagePreview.innerHTML = "";
+
+
+    selectedImages.forEach(
+        function (
+            file,
+            index
+        ) {
+
+
+            const previewBox =
+                document.createElement(
+                    "div"
+                );
+
+
+            previewBox.className =
+                "preview-container";
+
+
+            const image =
+                document.createElement(
+                    "img"
+                );
+
+
+            image.src =
+                URL.createObjectURL(
+                    file
+                );
+
+
+            const removeButton =
+                document.createElement(
+                    "button"
+                );
+
+
+            removeButton.type =
+                "button";
+
+
+            removeButton.className =
+                "remove-image";
+
+
+            removeButton.innerHTML =
+                "×";
+
+
+            removeButton.addEventListener(
+                "click",
+                function () {
+
+
+                    selectedImages.splice(
+
+                        index,
+
+                        1
+
+                    );
+
+
+                    displayImages();
+
+
+                    updateImageInput();
+
+
+                }
+            );
+
+
+            previewBox.appendChild(
+                image
+            );
+
+
+            previewBox.appendChild(
+                removeButton
+            );
+
+
+            imagePreview.appendChild(
+                previewBox
+            );
+
+
+        }
+    );
+
+
+}
+
+
+// =====================================
+// UPDATE FILE INPUT
+// =====================================
+
+function updateImageInput() {
+
+
+    const dataTransfer =
+        new DataTransfer();
+
+
+    selectedImages.forEach(
+        function (file) {
+
+
+            dataTransfer.items.add(
                 file
             );
 
 
         }
+    );
 
 
-    }
-);
+    imageInput.files =
+        dataTransfer.files;
+
+
+}
