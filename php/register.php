@@ -85,7 +85,7 @@
 		<input type = "password" name = "confirm-password" required>
 		<div id = "confirm-password-error" class = "error"></div>
 		<button type = "submit">Register</button><br><br>
-		<a href = "../login/index.php">Already have Account? Click here to Login. </a>
+		<a href = "../php/login.php">Already have Account? Click here to Login. </a>
 	</form>
 	
 	

@@ -6,30 +6,13 @@
 
     <title>Recipe Sharing Website</title>
 
-    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="../css/profile.css">
 </head>
 
 <body>
 
     <!-- Header -->
-    <header>
-
-        <h1 class="logo">Recipe Sharing</h1>
-
-        <div class="header-right">
-
-            <input
-                type="text"
-                placeholder="Search recipe..."
-                class="search-bar">
-
-            <button id="profileButton" class="profile-button">
-                👤
-            </button>
-
-        </div>
-
-    </header>
+    <?php include('../includes/header.php');?> 
 
     <!-- Navigation Menu -->
     <nav id="menu" class="menu">
@@ -59,7 +42,7 @@
 
     </main>
 
-    <script src="js/profile.js"></script>
+    <script src="../js/profile.js"></script>
 
 </body>
 </html>

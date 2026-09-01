@@ -71,7 +71,7 @@
 		<div id = "password-error" class = "error"></div>
 		<div id = "login-error" class = "error"><?php echo $login_error; ?></div>
 		<button type = "submit">Login</button><br><br>
-		<a href = "../register/index.php">No Account? Click here to register. </a>
+		<a href = "../php/register.php">No Account? Click here to register. </a>
 	</form>
 
 	<script src = "../js/login.js"></script>

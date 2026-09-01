@@ -7,10 +7,24 @@
 	}
 ?>
 
+<!-- Header -->
 <header>
-    <h1 onclick = "location.href = '../home/index.php'" class = "logo">Recipe Sharing</h1>
-    <div class = "header-right">
-        <input type = "text" onclick = "location.href = '../search/search.php'" placeholder = "Search recipe..." class = "search-bar">
-        <button id = "profileButton" class = "profile-button" onclick = "location.href = '<?php echo $profile_link; ?>'">👤</button>
-    </div>
+
+	<h1 class="logo">Recipe Sharing</h1>
+
+	<div class="header-right">
+
+		<input
+			type="text"
+			placeholder="Search recipe..."
+			class="search-bar"
+			onclick="window.location.href='../index/search.html'">
+
+		<button id="profileButton" class="profile-button"
+		onclick="window.location.href='../php/register.php'">
+			👤
+		</button>
+
+	</div>
+
 </header>
