@@ -1,0 +1,562 @@
+/* =====================================
+   RESET
+===================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+/* Hide scrollbar but still allow scrolling */
+html,body{
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+}
+
+body::-webkit-scrollbar{
+    display:none;
+}
+
+
+/* =====================================
+   BODY
+===================================== */
+
+body{
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+    background:#FFF8F2;
+    color:#333;
+}
+
+
+
+/* =====================================
+   POST HEADER
+===================================== */
+
+.post-header{
+    position:fixed;
+    color:white;
+    width:100%;
+    height:60px;
+    display:grid;
+    grid-template-columns:
+        1fr
+        1fr;
+    align-items:center;
+    background:#FF8A65;
+    padding:
+        10px
+        20px;
+    box-shadow:
+        0
+        2px
+        8px
+        rgba(0, 0, 0, 0.296);
+    z-index:1000;
+}
+
+/* LEFT */
+.post-header .back-button{
+    justify-self:start;
+}
+
+/* RIGHT */
+.header-post-button{
+    font-size:20px;
+    font-weight: bold;
+    justify-self:end;
+    border:none;
+    background:white;
+    color:#FF8A65;
+    padding:
+        8px
+        14px;
+    border-radius:16px;
+    cursor:pointer;
+    transition:0.1s;
+}
+
+.header-post-button:hover{
+    background:#FFF1EA;
+    transform:scale(1.01);
+}
+
+
+/*
+   BACK BUTTON
+*/
+.back-button{
+    width:38px;
+    height:38px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-decoration:none;
+    border-radius:50%;
+    background:white;
+    color:#FF8A65;
+    font-size:20px;
+    font-weight:bold;
+    transition:0.1s;
+}
+
+.back-button:hover{
+    transform:scale(1.03);
+    background:#FFE5D9;
+}
+
+
+/* =====================================
+   MAIN
+===================================== */
+
+main{
+    padding:
+        45px
+        18px
+        20px;
+}
+
+
+/* =====================================
+   FORM
+===================================== */
+
+#recipeForm{
+    width:100%;
+    margin:auto;
+    background:white;
+    border-radius:18px;
+    padding:35px;
+    box-shadow:
+        0
+        10px
+        25px
+        rgba(0,0,0,0.08);
+}
+
+/* =====================================
+   FORM SECTION
+===================================== */
+
+.form-section{
+    margin-bottom:35px;
+}
+
+.form-section h2{
+    margin-bottom:10px;
+    font-size:20px;
+}
+
+
+/* =====================================
+   OPTIONAL TEXT
+===================================== */
+
+.optional-text{
+
+    font-size:13px;
+
+    color:#999;
+
+    margin-bottom:15px;
+
+}
+
+
+/* =====================================
+   INPUT
+===================================== */
+
+.form-section input[type="text"],
+
+.form-section textarea{
+
+    width:100%;
+
+    padding:14px;
+
+    border:
+
+        1px
+        solid
+        #ddd;
+
+    border-radius:10px;
+
+    font-size:18px;
+
+    transition:0.1s;
+
+}
+
+
+.form-section input[type="text"]:focus,
+
+.form-section textarea:focus{
+
+    outline:none;
+
+    border:
+        2px
+        solid
+        #FF8A65;
+
+}
+
+
+
+/* =====================================
+   TEXTAREA
+===================================== */
+
+.form-section textarea{
+
+    min-height:220px;
+
+    resize:vertical;
+
+    line-height:1.6;
+
+}
+
+
+
+/* =====================================
+   IMAGE UPLOAD
+===================================== */
+
+.image-upload{
+    width:120px;
+    height:120px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    border:
+        2px
+        dashed
+        #FF8A65;
+    border-radius:15px;
+    cursor:pointer;
+    color:#FF8A65;
+    transition:0.1s;
+
+}
+
+.image-upload:hover{
+    background:#FFF1EA;
+}
+
+.image-upload input{
+    display:none;
+}
+
+.plus-icon{
+    font-size:100px;
+    padding:30px;
+}
+
+
+/* =====================================
+   IMAGE PREVIEW
+===================================== */
+
+.image-preview{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+    margin-top:15px;
+
+}
+
+.preview-container{
+
+    position:relative;
+
+    width:120px;
+
+    height:120px;
+
+}
+
+
+.preview-container img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    border-radius:12px;
+
+    box-shadow:
+
+        0
+        3px
+        8px
+        rgba(0,0,0,0.12);
+
+}
+
+
+/* =====================================
+   REMOVE IMAGE
+===================================== */
+
+.remove-image{
+
+    position:absolute;
+
+    top:-8px;
+
+    right:-8px;
+
+    width:28px;
+
+    height:28px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#FF8A65;
+
+    color:white;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    line-height:20px;
+
+    z-index:10;
+
+}
+
+
+.remove-image:hover{
+
+    background:#ff7043;
+
+}
+
+
+
+/* =====================================
+   CATEGORY & METHOD
+===================================== */
+
+.option-group{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+/* BUTTON */
+.btn{
+    padding:
+        10px
+        18px;
+    border:none;
+    border-radius:20px;
+    background:#FFF1EA;
+    color:#555;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.1s;
+}
+
+/* HOVER */
+.btn:hover{
+    transform:
+        translateY(-0.6px);
+    background:#FFE5D9;
+}
+
+/* SELECTED */
+.btn.active{
+    background:#FF8A65;
+    color:white;
+    box-shadow:
+        0
+        4px
+        10px
+        rgba(255,138,101,0.35);
+}
+
+
+/* =====================================
+   INGREDIENT HEADER
+===================================== */
+
+.ingredient-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:15px;
+
+}
+
+
+
+/* =====================================
+   ADD INGREDIENT
+===================================== */
+
+.add-ingredient-button{
+
+    border:none;
+
+    background:#FF8A65;
+
+    color:white;
+
+    padding:
+
+        9px
+        16px;
+
+    border-radius:20px;
+
+    font-size:14px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+}
+
+
+.add-ingredient-button:hover{
+
+    background:#ff7043;
+
+    transform:
+        translateY(-2px);
+
+}
+
+
+
+/* =====================================
+   INGREDIENT ROW
+===================================== */
+
+.ingredient-row{
+
+    display:grid;
+
+    grid-template-columns:
+
+        1fr
+        1fr
+        45px;
+
+    gap:10px;
+
+    margin-bottom:12px;
+
+}
+
+
+.ingredient-row input{
+
+    width:100%;
+
+    padding:12px;
+
+    border:
+
+        1px
+        solid
+        #ddd;
+
+    border-radius:10px;
+
+    font-size:15px;
+
+}
+
+
+.ingredient-row input:focus{
+
+    outline:none;
+
+    border:
+
+        2px
+        solid
+        #FF8A65;
+
+}
+
+
+
+/* =====================================
+   REMOVE INGREDIENT
+===================================== */
+
+.remove-ingredient{
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#FFF1EA;
+
+    color:#FF8A65;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+}
+
+
+.remove-ingredient:hover{
+
+    background:#FFE5D9;
+
+    transform:scale(1.05);
+
+}
+
+
+
+/* =====================================
+   MOBILE
+===================================== */
+
+
+
+.ingredient-row{
+
+    grid-template-columns:
+
+        1fr
+        1fr
+        40px;
+
+}
