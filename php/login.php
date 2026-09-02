@@ -1,4 +1,7 @@
 <?php
+
+	session_start();
+	
 	$login_error = '';
 	$email = '';
 	$username = '';
@@ -33,12 +36,22 @@
 				$result = mysqli_query($conn, $query);
 				
 				if(mysqli_num_rows($result) === 1){
-					$_SESSION['username'] = $username;
-					$_SESSION['email'] = $email;
-					
+
+					// 从数据库获取登录用户的完整资料
+					$user = mysqli_fetch_assoc($result);
+
+					// 保存真正的 user_id
+					$_SESSION['user_id'] = $user['user_id'];
+
+					// 保存数据库中的 username
+					$_SESSION['username'] = $user['username'];
+
+					// 保存数据库中的 email
+					$_SESSION['email'] = $user['email'];
+
 					echo "<script>
 							alert('Login Successfully. ');
-							window.location.href = 'index.php';
+							window.location.href = 'profile.php';
 							</script>";
 					exit();
 				}else{

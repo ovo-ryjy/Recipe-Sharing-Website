@@ -17,15 +17,22 @@
     <!-- Navigation Menu -->
     <nav id="menu" class="menu">
 
-        <button id="addRecipeButton">＋</button>
+        <button id="addRecipeButton"
+            onclick="window.location.href='../index/post.html'">
+            ＋
+        </button>
 
-        <button id="loginButton">Profile</button>
+        <button id="loginButton"
+            onclick="window.location.href='profile.php'">
+            Profile
+        </button>
 
         <button id="favoriteButton">♥</button>
 
         <button id="savedButton">★</button>
 
-        <button id="settingsButton">
+        <button id="settingsButton"
+            onclick="window.location.href='../index/settings.html'">
             ⚙
         </button>
 

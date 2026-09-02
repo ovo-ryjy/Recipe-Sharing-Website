@@ -48,7 +48,7 @@ if ($ingredient != '') {
         $ingredient
     );
 
-    $sql .= "AND (
+    $sql .= " AND (
         recipes.recipe_name LIKE '%$ingredient%'
         OR ingredients.ingredient_name LIKE '%$ingredient%'
     )";

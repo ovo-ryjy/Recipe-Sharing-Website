@@ -1,14 +1,22 @@
 <?php
-	session_start();
-	if(isset($_SESSION['username']) || isset($_SESSION['email'])){
-		$profile_link = "../php/profile.php";
-	}else{
-		$profile_link = "../php/login.php";
-	}
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+if (isset($_SESSION['user_id'])) {
+    $profile_link = "../php/profile.php";
+}
+else {
+    $profile_link = "../php/login.php";
+}
+
 ?>
 
 <!-- Header -->
 <header>
+
+	<link rel="stylesheet" href="../css/header.css">
 	
 	<h1 class="logo"
 		onclick="window.location.href='../php/index.php'">
@@ -30,3 +38,4 @@
 	</div>
 
 </header>
+

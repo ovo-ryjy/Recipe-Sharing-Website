@@ -21,85 +21,22 @@ body{
 
 }
 
+
 /* Header */ 
 
-header{
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:space-between;
-
-    background:#FF8A65;
-
-    padding:18px 30px;
-
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #FF8A65;
+    padding: 23px 30px;
 }
 
-.logo{
-
-    color:white;
-
-    font-size:30px;
-
-    font-weight:bold;
-
+.logo {
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
 }
-
-.header-right{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:15px;
-
-}
-
-/* Search Bar */
-
-.search-bar{
-
-    width:250px;
-
-    padding:10px;
-
-    border:none;
-
-    border-radius:20px;
-
-}
-
-.search-bar:hover{
-    background:#FFF1EA;
-}
-
-.search-bar:focus {
-    border:2px solid #e45428;
-    outline: none;
-}
-
-
-
-/* Profile Button */
-
-.profile-button{
-
-    width:45px;
-
-    height:45px;
-
-    border:none;
-
-    border-radius:50%;
-
-    cursor:pointer;
-
-    font-size:20px;
-
-}
-
 
 
 /* Navigation */
@@ -354,31 +291,139 @@ main h2{
 
 }
 
+/* Form Pages */
+
+.form-container{
+
+    width:85%;
+
+    max-width:520px;
+
+    margin:45px auto;
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:35px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+
+}
+
+.form-container h2{
+
+    margin-bottom:20px;
+
+    text-align:center;
+
+}
+
+.form-container label{
+
+    display:block;
+
+    margin-top:20px;
+
+    margin-bottom:8px;
+
+    font-weight:bold;
+
+}
+
+.form-container input,
+.form-container textarea{
+
+    width:100%;
+
+    padding:14px;
+
+    margin-top:8px;
+
+    border:1px solid #ddd;
+
+    border-radius:10px;
+
+    font-size:16px;
+
+    transition:0.3s;
+
+}
+
+.form-container input:focus,
+.form-container textarea:focus{
+
+    outline:none;
+
+    border:2px solid #FF8A65;
+
+}
+
+.form-container button{
+
+    width:100%;
+
+    margin-top:25px;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#FF8A65;
+
+    color:white;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+}
+
+.form-container button:hover{
+
+    transform:translateY(-2px);
+
+    background:#ff7043;
+
+}
+
+.terms-box{
+
+    height:300px;
+
+    overflow-y:auto;
+
+    border:1px solid #ccc;
+
+    padding:20px;
+
+    border-radius:10px;
+
+    line-height:1.8;
+
+}
+
+
 
 /* Fade In Animation */
 
 body{
-
-    animation:fadeIn 0.8s ease-in;
-
+    animation:fadeIn 0.3s ease-in;
 }
 
 @keyframes fadeIn{
 
     from{
-
         opacity:0;
-
-        transform:translateY(20px);
-
     }
 
     to{
-
         opacity:1;
-
-        transform:translateY(0);
-
     }
 
 }
+

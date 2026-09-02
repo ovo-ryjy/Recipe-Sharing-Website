@@ -14,6 +14,21 @@ utf8mb4以便它可以正确读取和写入所有标准字符，
 // Session 可以用于储存用户登录状态等信息
 session_start();
 
+
+// =====================================
+// CHECK LOGIN
+// =====================================
+
+if (!isset($_SESSION["user_id"])) {
+    die("Please login first.");
+}
+
+$user_id =
+    intval(
+        $_SESSION["user_id"]
+    );
+
+
 // =====================================
 // CHECK REQUEST METHOD
 // =====================================
@@ -28,12 +43,6 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 // =====================================
 // GET FORM DATA
 // =====================================
-
-// intval() 将数据转换为整数
-$user_id =
-    intval(
-        $_POST["user_id"]
-    );
 
 $recipe_name =
     trim(
@@ -545,7 +554,7 @@ try {
     // 并且将刚刚新增的 recipe_id 通过 GET 参数传过去
     // 例如：recipe.php?id=5
     header(
-        "Location: recipe.php?id="
+        "Location: profile.php?id="
         .
         $recipe_id
     );

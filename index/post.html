@@ -58,20 +58,10 @@
 
     <form
         id="recipeForm"
-        action="php/post.php"
+        action="../php/post.php"
         method="POST"
         enctype="multipart/form-data"
     >
-
-
-        <!-- USER ID -->
-
-        <input
-            type="hidden"
-            name="user_id"
-            value="<?php echo $user_id; ?>"
-        >
-
 
 
         <!-- =====================================
@@ -374,9 +364,9 @@
         <section class="form-section">
 
 
-            <label>
+            <h2>
                 Cooking Steps
-            </label>
+            </h2>
 
 
             <textarea

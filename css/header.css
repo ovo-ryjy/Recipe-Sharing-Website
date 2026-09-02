@@ -1,0 +1,77 @@
+/* =====================================
+   Header
+   ===================================== */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #FF8A65;
+    padding: 18px 30px;
+}
+
+
+/* =====================================
+   Logo
+   ===================================== */
+
+.logo {
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+/* =====================================
+   Header Right
+   ===================================== */
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+
+/* =====================================
+   Search Bar
+   ===================================== */
+
+.search-bar {
+    width: 250px;
+    padding: 10px;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+.search-bar:hover {
+    background: #FFF1EA;
+}
+
+.search-bar:focus {
+    border: 2px solid #e45428;
+    outline: none;
+}
+
+
+/* =====================================
+   Profile Button
+   ===================================== */
+
+.profile-button {
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    transition: 0.1s;
+}
+
+.profile-button:hover {
+    transform: scale(1.1);
+}

@@ -107,7 +107,7 @@ body{
 }
 
 .back-button:hover{
-    transform:scale(1.03);
+    transform:scale(1.02);
     background:#FFE5D9;
 }
 
@@ -180,7 +180,7 @@ main{
 
     width:100%;
 
-    padding:14px;
+    padding:8px 14px;
 
     border:
 
@@ -421,28 +421,18 @@ main{
 ===================================== */
 
 .add-ingredient-button{
-
     border:none;
-
     background:#FF8A65;
-
     color:white;
-
     padding:
-
         9px
         16px;
-
     border-radius:20px;
-
-    font-size:14px;
-
+    font-size:18px;
     font-weight:bold;
-
     cursor:pointer;
-
-    transition:0.3s;
-
+    transition:0.1s;
+    margin: 0px 0px 20px 0px;
 }
 
 
@@ -451,7 +441,7 @@ main{
     background:#ff7043;
 
     transform:
-        translateY(-2px);
+        translateY(-1px);
 
 }
 
@@ -466,47 +456,36 @@ main{
     display:grid;
 
     grid-template-columns:
-
         1fr
         1fr
-        45px;
+        40px;
 
-    gap:10px;
+    gap:6px;
 
-    margin-bottom:12px;
+    margin-bottom:6px;
 
 }
 
 
 .ingredient-row input{
-
-    width:100%;
-
-    padding:12px;
-
     border:
-
         1px
         solid
         #ddd;
-
     border-radius:10px;
-
-    font-size:15px;
-
+    font-size:12px;
+    height:38px;
 }
+
 
 
 .ingredient-row input:focus{
 
     outline:none;
-
     border:
-
         2px
         solid
         #FF8A65;
-
 }
 
 
@@ -525,7 +504,7 @@ main{
 
     color:#FF8A65;
 
-    font-size:22px;
+    font-size:26px;
 
     cursor:pointer;
 
@@ -549,16 +528,6 @@ main{
 ===================================== */
 
 
-
-.ingredient-row{
-
-    grid-template-columns:
-
-        1fr
-        1fr
-        40px;
-
-}
 
 
 /* Fade In Animation */

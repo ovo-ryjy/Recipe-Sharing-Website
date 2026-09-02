@@ -104,3 +104,83 @@ td{
     background-color: #FF8A65;
     color: white;
 }
+
+
+
+/* Fade In Animation */
+
+body{
+    animation:fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}
+
+#searchOverlay {
+    display: none;
+
+    position: fixed;
+
+    top: 80px;              /* Header 高度 */
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    z-index: 9990;
+}
+
+
+/* Shadow */
+
+#searchShadow {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    background: rgba(0, 0, 0, 0.5);
+}
+
+
+/* Search window */
+
+#searchWindow {
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 480px;          /* 到 Blend */
+
+    background: white;
+
+    z-index: 2;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+
+/* iframe */
+
+#searchWindow iframe {
+
+    width: 100%;
+    height: 100%;
+
+    border: none;
+
+    display: block;
+} 

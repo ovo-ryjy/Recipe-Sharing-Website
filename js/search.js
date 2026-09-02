@@ -17,7 +17,7 @@ function selectCategory(button){
     if(button.classList.contains("active")){
         button.classList.remove("active");
 
-        document.getElementsByName('category').value = "";
+        document.getElementsByName('category')[0].value = "";
     }
     else{
         buttons.forEach(function(btn){
@@ -26,7 +26,7 @@ function selectCategory(button){
 
         button.classList.add("active");
 
-        document.getElementsByName('category').value = button.innerText;
+        document.getElementsByName('category')[0].value = button.innerText;
     }
 }
 
@@ -39,7 +39,7 @@ function selectCookingMethod(button){
     if(button.classList.contains("active")){
         button.classList.remove("active");
 
-        document.getElementsByName('cookingMethod').value = "";
+        document.getElementsByName('cookingMethod')[0].value = "";
     }
     else{
         buttons.forEach(function(btn){
@@ -48,6 +48,6 @@ function selectCookingMethod(button){
 
         button.classList.add("active");
 
-        document.getElementsByName('cookingMethod').value = button.innerText;
+        document.getElementsByName('cookingMethod')[0].value = button.innerText;
     }
 }

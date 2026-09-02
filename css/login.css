@@ -28,69 +28,6 @@ body{
 
 }
 
-/* Header */ 
-
-header{
-	
-	position:sticky;
-	
-	top:0;
-	
-    display:flex;
-
-    align-items:center;
-
-    justify-content:space-between;
-
-    background:#FF8A65;
-
-    padding:18px 30px;
-
-}
-
-.logo{
-
-    color:white;
-
-    font-size:30px;
-
-    font-weight:bold;
-
-}
-
-.header-right{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:15px;
-
-}
-
-/* Search Bar */
-
-.search-bar{
-
-    width:250px;
-
-    padding:10px;
-
-    border:none;
-
-    border-radius:20px;
-
-}
-
-.search-bar:hover{
-    background:#FFF1EA;
-}
-
-.search-bar:focus {
-    border:2px solid #e45428;
-    outline: none;
-}
-
 
 /* Home Page */
 
@@ -116,23 +53,6 @@ header{
 	
 }
 
-/* Profile Button */
-
-.profile-button{
-
-    width:45px;
-
-    height:45px;
-
-    border:none;
-
-    border-radius:50%;
-
-    cursor:pointer;
-
-    font-size:20px;
-
-}
 
 /* Navigation */
 
@@ -341,17 +261,6 @@ main h2{
 
 }
 
-.profile-button{
-
-    transition:0.1s;
-
-}
-
-.profile-button:hover{
-
-    transform:scale(1.1);
-
-}
 
 /* Fade In Animation */
 
