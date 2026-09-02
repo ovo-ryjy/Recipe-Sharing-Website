@@ -211,7 +211,6 @@ main{
 }
 
 
-
 /* =====================================
    TEXTAREA
 ===================================== */
@@ -560,3 +559,23 @@ main{
         40px;
 
 }
+
+
+/* Fade In Animation */
+
+body{
+    animation:fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}
+

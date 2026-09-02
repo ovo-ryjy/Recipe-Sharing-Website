@@ -12,7 +12,7 @@
 <body>
 
     <!-- Header -->
-    <?php include('../includes/header.php');?> 
+    <?php include('../includes/header.php');?>
 
     <!-- Navigation Menu -->
     <nav id="menu" class="menu">
@@ -41,8 +41,6 @@
         </p>
 
     </main>
-
-    <script src="../js/profile.js"></script>
 
 </body>
 </html>

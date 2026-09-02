@@ -38,7 +38,7 @@
 					
 					echo "<script>
 							alert('Login Successfully. ');
-							window.location.href = '../home/index.php';
+							window.location.href = 'index.php';
 							</script>";
 					exit();
 				}else{

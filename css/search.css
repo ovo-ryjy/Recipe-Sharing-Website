@@ -26,7 +26,12 @@ body{
     border-radius:10px;
     font-size:20px;
     font-weight:bold;
-    border-width: 1px;
+    border:1px solid rgba(0,0,0,0.08);
+}
+
+#searchBox:focus {
+    border:2px solid rgba(0,0,0,0.36);
+    outline: none;
 }
 
 #searchButton{
@@ -35,16 +40,21 @@ body{
     padding: 10px 10px;
     background-color: #FF8A65;
     color: white;
-    border-width: 1px;
-    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    border: 1px solid #f4734b;
+    outline:none;
+    box-shadow:0 4px 10px rgba(0,0,0,0.16);
     border-radius:10px;
     cursor:pointer;
     font-size:20px;
     font-weight:bold;
 }
 
-#searchButton:active{
+#searchButton:hover{
     background-color:#f4734b;
+}
+
+#searchButton:active{
+    border: 2px solid #e45428;
 }
 
 table{
@@ -54,7 +64,7 @@ table{
 }
 th{
     padding: 6px 10px;
-    font-size:19px;
+    font-size:20px;
 }
 td{
     padding:0;
@@ -76,16 +86,21 @@ td{
     text-align: left;
     margin: 0;
     padding: 8px 15px;
-    border: 1px solid gray;
+    border: 1px solid rgba(0,0,0,0.16);
     box-shadow:0 4px 10px rgba(0,0,0,0.08);
     border-radius:12px;
     cursor:pointer;
     font-size:16px;
     font-weight:bold;
-    transition:background 0.1s, transform 0.2s;
+    transition:background 0.1s, transform 0.1s;
+}
+
+.btn:hover{
+    background:#FFF1EA;
 }
 
 .btn.active{
+    border: 1px solid #e45428;
     background-color: #FF8A65;
     color: white;
 }

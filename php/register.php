@@ -38,7 +38,7 @@
 						mysqli_close($conn);
 						echo "<script>
 							alert('Success Registration. ');
-							window.location.href = '../login/index.php';
+							window.location.href = 'index.php';
 							</script>";
 						exit();
 						
