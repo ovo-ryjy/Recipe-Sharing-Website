@@ -19,14 +19,16 @@ else {
 	<link rel="stylesheet" href="../css/header.css">
 	
 	<h1 class="logo"
-		onclick="window.location.href='../php/index.php'">
+		onclick="window.location.href='../php/index.php'"
+		data-i18n="recipe_sharing">
 		Recipe Sharing</h1>
 
 	<div class="header-right">
 
 		<input
 			type="text"
-			placeholder="Search recipe..."
+			placeholder=" Search recipe..."
+			data-i18n-placeholder="search_recipe"
 			class="search-bar"
 			onclick="window.location.href='../index/search.php'">
 
@@ -36,6 +38,8 @@ else {
 		</button>
 
 	</div>
+
+	<script src="../js/language.js"></script>
 
 </header>
 

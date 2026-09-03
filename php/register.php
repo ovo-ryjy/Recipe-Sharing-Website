@@ -63,7 +63,7 @@
 <head>
 	<meta charset = "UTF-8">
 	<meta name = "viewport" content = "width=device-width, initial-scale=1.0">
-	<title>Register</title>
+	<title data-i18n="register">Register</title>
 	<link rel = "stylesheet" href = "../css/login.css">
 </head>
 <body>
@@ -71,21 +71,38 @@
 	<?php include('../includes/header.php');?>
 	
 	<form id = "register-form" class = "form-container" method = "post" novalidate>
-		<h2>Register</h2>
-		<label>Username: </label>
+		
+		<h2 data-i18n="register">Register</h2>
+
+		<label data-i18n="username">Username: </label>
+
 		<input type = "text" name = "username" required>
+
 		<div id = "username-error" class = "error"><?php echo $username_error; ?></div>
-		<label>Email: </label>
+		
+		<label data-i18n="email">Email: </label>
+		
 		<input type = "text" name = "email" required>
+		
 		<div id = "email-error" class = "error"><?php echo $email_error; ?></div>
-		<label>Password: </label>
+		
+		<label data-i18n="password">Password: </label>
+		
 		<input type = "password" name = "password" required>
+		
 		<div id = "password-error" class = "error"></div>
-		<label>Confirm Password: </label>
+		
+		<label data-i18n="confirm_password">Confirm Password: </label>
+		
 		<input type = "password" name = "confirm-password" required>
+		
 		<div id = "confirm-password-error" class = "error"></div>
-		<button type = "submit">Register</button><br><br>
-		<a href = "../php/login.php">Already have Account? Click here to Login. </a>
+		
+		<button type = "submit"
+			data-i18n="register">Register</button><br><br>
+		
+		<a href = "../php/login.php"
+			data-i18n="already_account">Already have Account? Click here to Login. </a>
 	</form>
 	
 	

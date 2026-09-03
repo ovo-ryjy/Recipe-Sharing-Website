@@ -117,8 +117,8 @@ body{
 
 main{
     padding:
-        45px
-        18px
+        60px
+        50px
         20px;
 }
 
@@ -129,6 +129,7 @@ main{
 
 #recipeForm{
     width:100%;
+    max-width:1000px;
     margin:auto;
     background:white;
     border-radius:18px;

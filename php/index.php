@@ -3,7 +3,7 @@
 	<meta charset = "UTF-8">
 	<meta name = "viewport" content = "width=device-width, initial-scale=1.0">
 	<link rel = "stylesheet" href = "../css/login.css">
-	<title>Recipe Sharing</title> 
+	<title data-i18n="recipe_sharing">Recipe Sharing</title> 
 </head>
 <body>
 	<?php include('../includes/header.php');?>
@@ -19,5 +19,6 @@
 </div>
 
 <script src = "../js/recommand.js"></script>
+
 </body>
 </html>

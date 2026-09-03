@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Language Settings</title>
+    <title data-i18n="language">Language</title>
 
     <link rel="stylesheet" href="../css/profile.css">
 
@@ -18,19 +18,19 @@
 
     <button class="back-button" onclick="history.back()">←</button>
 
-    <h1>Language</h1>
+    <h1 data-i18n="language">Language</h1>
 
 </header>
 
 <main class="language-container">
 
-    <h2>Select Your Preferred Language</h2>
+    <h2 data-i18n="select_language">Select Your Preferred Language</h2>
 
     <form>
 
         <label class="language-option">
 
-            <input type="radio" name="language" checked>
+            <input type="radio" name="language" value="en" checked>
 
             English
 
@@ -38,7 +38,7 @@
 
         <label class="language-option">
 
-            <input type="radio" name="language">
+            <input type="radio" name="language" value="ch">
 
             中文 (Chinese)
 
@@ -46,7 +46,7 @@
 
         <label class="language-option">
 
-            <input type="radio" name="language">
+            <input type="radio" name="language" value="bm">
 
             Bahasa Melayu
 
@@ -63,6 +63,8 @@
 </main>
 
 <script src="../js/profile.js"></script>
+
+<script src="../js/language.js"></script>
 
 </body>
 

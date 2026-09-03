@@ -17,6 +17,9 @@ if(login_form){
 		let form = login_form;
 		let isValid = true;
 		
+		//get selected language
+        const language = localStorage.getItem("language") || "en";
+
 		//clear the error messages
 		document.querySelectorAll("#login-form div").forEach(function(div){
 			div.textContent = "";
@@ -27,22 +30,22 @@ if(login_form){
 		
 		//check it is emtpy or not
 		if(form["username-email"].value.trim() === ""){ 
-			document.getElementById("username-email-error").textContent = "Please enter your username / email";
+			document.getElementById("username-email-error").textContent = translations[language].username_email_error;
 			isValid = false;
 		//check email format is valid or not
 		//check username has include invalid symbols or not
 		}else if(!usernamePattern.test(form["username-email"].value) && 
 		!emailPattern.test(form["username-email"].value)){  
-			document.getElementById("username-email-error").textContent = "Please enter valid username / email";
+			document.getElementById("username-email-error").textContent = translations[language].username_email_invalid_error;
 			isValid = false;
 		}
 		
 		//check it is emtpy or not
 		if(form["password"].value.trim() === ""){ 
-			document.getElementById("password-error").textContent = "Please enter the password";
+			document.getElementById("password-error").textContent = translations[language].password_error;
 			isValid = false;
 		}else if(form["password"].value.length < 8){
-			document.getElementById("password-error").textContent = "The password should have at least 8 charaters";
+			document.getElementById("password-error").textContent = translations[language].password_length_error;
 			isValid = false;
 		}
 		

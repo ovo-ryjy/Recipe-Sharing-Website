@@ -11,15 +11,13 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Share Recipe</title>
+    <title data-i18n="share_recipe">Share Recipe</title>
 
     <link rel="stylesheet" href="../css/post.css">
 
 </head>
 
-
 <body>
-
 
 <!-- =====================================
      POST HEADER
@@ -41,12 +39,12 @@
         type="submit"
         form="recipeForm"
         class="header-post-button"
+        data-i18n="post_recipe"
     >
     Post Recipe
     </button>
 
 </header>
-
 
 
 <!-- =====================================
@@ -55,7 +53,6 @@
 
 <main>
 
-
     <form
         id="recipeForm"
         action="../php/post.php"
@@ -63,14 +60,13 @@
         enctype="multipart/form-data"
     >
 
-
         <!-- =====================================
              IMAGE
         ===================================== -->
 
         <section class="form-section">
 
-            <h2>
+            <h2 data-i18n="photos">
                 Photos
             </h2>
 
@@ -108,7 +104,7 @@
 
         <section class="form-section">
 
-            <h2>
+            <h2 data-i18n="recipe_name">
                 Recipe Name
             </h2>
 
@@ -116,6 +112,7 @@
                 type="text"
                 name="recipe_name"
                 placeholder="Enter recipe name"
+                data-i18n-placeholder="recipe_name_placeholder"
                 required
             >
 
@@ -128,11 +125,12 @@
 
         <section class="form-section">
 
-            <h2>
+            <h2 data-i18n="category">
                 Category
             </h2>
 
-            <p class="optional-text">
+            <p class="optional-text"
+                data-i18n="optional">
                 Optional
             </p>
 
@@ -140,11 +138,12 @@
                 class="option-group"
                 id="categoryGroup"
             >
-
                 <button
                     type="button"
                     class="btn"
                     onclick="selectCategory(this)"
+                    data-i18n="rice"
+                    v="Rice"
                 >
                     Rice
                 </button>
@@ -153,6 +152,8 @@
                     type="button"
                     class="btn"
                     onclick="selectCategory(this)"
+                    data-i18n="noodles"
+                    v="Noodles"
                 >
                     Noodles
                 </button>
@@ -161,6 +162,8 @@
                     type="button"
                     class="btn"
                     onclick="selectCategory(this)"
+                    data-i18n="meat"
+                    v="Meat"
                 >
                     Meat
                 </button>
@@ -169,6 +172,8 @@
                     type="button"
                     class="btn"
                     onclick="selectCategory(this)"
+                    data-i18n="vegetable"
+                    v="Vegetable"
                 >
                     Vegetable
                 </button>
@@ -177,6 +182,8 @@
                     type="button"
                     class="btn"
                     onclick="selectCategory(this)"
+                    data-i18n="dessert"
+                    v="Dessert"
                 >
                     Dessert
                 </button>
@@ -185,6 +192,8 @@
                     type="button"
                     class="btn"
                     onclick="selectCategory(this)"
+                    data-i18n="beverage"
+                    v="Beverage"
                 >
                     Beverage
                 </button>
@@ -206,11 +215,12 @@
 
         <section class="form-section">
 
-            <h2>
+            <h2  data-i18n="cooking_method">
                 Cooking Method
             </h2>
 
-            <p class="optional-text">
+            <p class="optional-text"
+                data-i18n="optional">
                 Optional
             </p>
 
@@ -223,6 +233,8 @@
                     type="button"
                     class="btn"
                     onclick="selectCookingMethod(this)"
+                    data-i18n="fry"
+                    v="Fry"
                 >
                     Fry
                 </button>
@@ -231,6 +243,8 @@
                     type="button"
                     class="btn"
                     onclick="selectCookingMethod(this)"
+                    data-i18n="deep_fry"
+                    v="Deep Fry"
                 >
                     Deep Fry
                 </button>
@@ -239,6 +253,8 @@
                     type="button"
                     class="btn"
                     onclick="selectCookingMethod(this)"
+                    data-i18n="steam"
+                    v="Steam"
                 >
                     Steam
                 </button>
@@ -247,6 +263,8 @@
                     type="button"
                     class="btn"
                     onclick="selectCookingMethod(this)"
+                    data-i18n="boil"
+                    v="Boil"
                 >
                     Boil
                 </button>
@@ -255,6 +273,8 @@
                     type="button"
                     class="btn"
                     onclick="selectCookingMethod(this)"
+                    data-i18n="bake"
+                    v="Bake"
                 >
                     Bake
                 </button>
@@ -263,6 +283,8 @@
                     type="button"
                     class="btn"
                     onclick="selectCookingMethod(this)"
+                    data-i18n="blend"
+                    v="Blend"
                 >
                     Blend
                 </button>
@@ -284,60 +306,53 @@
 
         <section class="form-section">
 
-
             <div class="ingredient-header">
-
 
                 <div>
 
-                    <h2>
+                    <h2 data-i18n="ingredients">
                         Ingredients
                     </h2>
 
-                    <p class="optional-text">
+                    <p class="optional-text"
+                        data-i18n="add_ingredient_amount">
                         Add ingredient and amount
                     </p>
 
                 </div>
 
 
-
                 <button
                     type="button"
                     id="addIngredient"
                     class="add-ingredient-button"
+                    data-i18n="add"
                 >
                     + Add
                 </button>
 
-
             </div>
 
 
-
-            <div
-                id="ingredientContainer"
-            >
-
+            <div id="ingredientContainer">
 
                 <!-- FIRST ROW -->
 
                 <div class="ingredient-row">
 
-
                     <input
                         type="text"
                         name="ingredient_name[]"
                         placeholder="Ingredient"
+                        data-i18n-placeholder="ingredient"
                     >
-
 
                     <input
                         type="text"
                         name="amount[]"
                         placeholder="Amount"
+                        data-i18n-placeholder="amount"
                     >
-
 
                     <button
                         type="button"
@@ -346,15 +361,11 @@
                         ×
                     </button>
 
-
                 </div>
-
 
             </div>
 
-
         </section>
-
 
 
         <!-- =====================================
@@ -363,31 +374,26 @@
 
         <section class="form-section">
 
-
-            <h2>
+            <h2 data-i18n="cooking_steps">
                 Cooking Steps
             </h2>
-
 
             <textarea
                 name="step"
                 placeholder="Write your cooking steps here..."
+                data-i18n-placeholder="cooking_steps_placeholder"
                 required
             ></textarea>
 
-
         </section>
-
 
     </form>
 
-
 </main>
-
-
 
 <script src="../js/post.js"></script>
 
+<script src="../js/language.js"></script>
 
 </body>
 

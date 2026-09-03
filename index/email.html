@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Email</title>
+    <title data-i18n="email">Email</title>
 
     <link rel="stylesheet" href="../css/profile.css">
 
@@ -18,23 +18,26 @@
 
     <button class="back-button" onclick="history.back()">←</button>
 
-    <h1>Email</h1>
+    <h1 data-i18n="email">Email</h1>
 
 </header>
 
 <main class="form-container">
 
-    <h2>Change Email</h2>
+    <h2 data-i18n="change_email">Change Email</h2>
 
-    <label>Current Email</label>
+    <label data-i18n="current_email">Current Email</label>
     <input type="email" value="user@example.com" readonly>
 
-    <label>New Email</label>
-    <input type="email" placeholder="Enter your new email">
+    <label data-i18n="new_email">New Email</label>
+    <input type="email" placeholder="Enter your new email"
+        data-i18n-placeholder="new_email_placeholder">
 
-    <button>Save Changes</button>
+    <button data-i18n="save_changes">Save Changes</button>
 
 </main>
+
+<script src="../js/language.js"></script>
 
 </body>
 

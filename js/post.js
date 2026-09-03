@@ -24,6 +24,7 @@ function selectCategory(button){
     let group = button.closest(".option-group");
     let buttons = group.querySelectorAll(".btn");
 
+    let value = button.getAttribute("v");
 
     if(button.classList.contains("active")){
         button.classList.remove("active");
@@ -37,7 +38,7 @@ function selectCategory(button){
 
         button.classList.add("active");
 
-        document.getElementsByName('category')[0].value = button.innerText;
+        document.getElementsByName('category')[0].value = value;
     }
 }
 
@@ -46,6 +47,7 @@ function selectCookingMethod(button){
     let group = button.closest(".option-group");
     let buttons = group.querySelectorAll(".btn");
 
+    let value = button.getAttribute("v");
 
     if(button.classList.contains("active")){
         button.classList.remove("active");
@@ -59,7 +61,7 @@ function selectCookingMethod(button){
 
         button.classList.add("active");
 
-        document.getElementsByName('cookingMethod')[0].value = button.innerText;
+        document.getElementsByName('cookingMethod')[0].value = value;
     }
 }
 

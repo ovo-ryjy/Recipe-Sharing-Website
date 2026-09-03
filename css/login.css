@@ -160,7 +160,7 @@ main h2{
 
     width:85%;
 
-    max-width:520px;
+    max-width:1000px;
 
     margin:45px auto;
 
@@ -280,3 +280,12 @@ body{
 
 }
 
+/* Hide scrollbar but still allow scrolling */
+html,body{
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+}
+
+body::-webkit-scrollbar{
+    display:none;
+}

@@ -7,7 +7,7 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Settings</title>
+    <title data-i18n="settings">Settings</title>
 
     <link rel="stylesheet" href="../css/profile.css">
 
@@ -17,43 +17,45 @@
 
 <header>
 
-    <h1 class="logo">Settings</h1>
+    <h1 class="logo" data-i18n="settings">Settings</h1>
 
 </header>
 
 <main class="settings-container">
 
-    <button class="setting-item" onclick="location.href='language.html'">
+    <button class="setting-item" onclick="location.href='language.html'"
+        data-i18n="Ilanguage">
         🌐 Language
-        <span>></span>
     </button>
 
-    <button class="setting-item" onclick="location.href='email.html'">
+    <button class="setting-item" onclick="location.href='email.html'"
+        data-i18n="Iemail">
         📧 Email
-        <span>></span>
     </button>
 
-    <button class="setting-item" onclick="location.href='contact.html'">
+    <button class="setting-item" onclick="location.href='contact.html'"
+        data-i18n="Icontact_us">
         📞 Contact Us
-        <span>></span>
     </button>
 
-    <button class="setting-item" onclick="location.href='terms.html'">
+    <button class="setting-item" onclick="location.href='terms.html'"
+        data-i18n="Iterms_conditions">
         📄 Terms & Conditions
-        <span>></span>
     </button>
 
-    <button class="setting-item" onclick="location.href='delete.html'">
+    <button class="setting-item" onclick="location.href='delete.html'"
+        data-i18n="Idelete_account">
          🗑 Delete Account
-        <span>></span>
     </button>
 
-    <button class="setting-item" onclick="alert('Logout will be connected later.')">
+    <button class="setting-item" onclick="alert('Logout will be connected later.')"
+        data-i18n="Ilogout">
         🚪 Logout
-        <span>></span>
     </button>
 
 </main>
+
+<script src="../js/language.js"></script>
 
 </body>
 

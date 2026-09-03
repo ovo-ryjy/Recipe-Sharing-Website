@@ -67,7 +67,7 @@
 <head>
 	<meta charset = "UTF-8">
 	<meta name = "viewport" content = "width=device-width, initial-scale=1.0">
-	<title>Login</title>
+	<title data-i18n="login">Login</title>
 	<link rel = "stylesheet" href = "../css/login.css">
 </head>
 <body>
@@ -75,16 +75,29 @@
 	<?php include('../includes/header.php');?>
 	
 	<form id = "login-form" class = "form-container" method = "post" novalidate>
-		<h2>Login</h2>
-		<label>Username / Email: </label>
+		
+		<h2 data-i18n="login">Login</h2>
+		
+		<label data-i18n="username_email">Username / Email: </label>
+		
 		<input type = "text" name = "username-email" required>
+
 		<div id = "username-email-error" class = "error"></div>
-		<label>Password: </label>
+
+		<label data-i18n="password">Password: </label>
+
 		<input type = "password" name = "password" required>
+
 		<div id = "password-error" class = "error"></div>
+
 		<div id = "login-error" class = "error"><?php echo $login_error; ?></div>
-		<button type = "submit">Login</button><br><br>
-		<a href = "../php/register.php">No Account? Click here to register. </a>
+
+		<button type = "submit"
+			data-i18n="login">Login</button><br><br>
+
+		<a href = "../php/register.php"
+			data-i18n="no_account">No Account? Click here to register.</a>
+
 	</form>
 
 	<script src = "../js/login.js"></script>
