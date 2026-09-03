@@ -28,7 +28,7 @@ else {
 			type="text"
 			placeholder="Search recipe..."
 			class="search-bar"
-			onclick="window.location.href='../index/search.html'">
+			onclick="window.location.href='../index/search.php'">
 
 		<button id="profileButton" class="profile-button"
 		onclick="window.location.href='<?php echo $profile_link; ?>'">

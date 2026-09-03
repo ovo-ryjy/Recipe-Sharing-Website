@@ -29,7 +29,7 @@ header {
     align-items: center;
     justify-content: space-between;
     background: #FF8A65;
-    padding: 23px 30px;
+    padding: 17px 25px;
 }
 
 .logo {
@@ -99,7 +99,7 @@ main{
 
 main h2{
 
-    margin-bottom:20px;
+    margin-bottom:10px;
 
 }
 
@@ -107,17 +107,17 @@ main h2{
 
 .settings-container{
 
-    width:80%;
+    width:100%;
 
-    max-width:600px;
-
-    margin:50px auto;
-
+    margin: 0;
+    padding: 50px;
+    overflow: hidden;
+    
     display:flex;
 
     flex-direction:column;
 
-    gap:15px;
+    gap:20px;
 
 }
 
@@ -149,7 +149,7 @@ main h2{
 
 .setting-item:hover{
 
-    transform:translateX(8px);
+    transform:translateX(2px);
 
     background:#FFF1EA;
 
@@ -277,7 +277,7 @@ main h2{
 
     background:#FF8A65;
 
-    padding:18px 30px;
+    padding:13px 25px;
 
 }
 
@@ -297,8 +297,6 @@ main h2{
 
     width:85%;
 
-    max-width:520px;
-
     margin:45px auto;
 
     background:white;
@@ -309,6 +307,7 @@ main h2{
 
     box-shadow:0 10px 25px rgba(0,0,0,0.08);
 
+    scrollbar-width: none;
 }
 
 .form-container h2{
@@ -323,12 +322,12 @@ main h2{
 
     display:block;
 
-    margin-top:20px;
+    margin:30px 0px 0px 6px;
 
-    margin-bottom:8px;
-
+    font-size: 18px;
     font-weight:bold;
 
+    text-align:left;
 }
 
 .form-container input,
@@ -347,6 +346,10 @@ main h2{
     font-size:16px;
 
     transition:0.3s;
+
+    resize:vertical;
+
+    line-height:1.6;
 
 }
 
@@ -385,7 +388,7 @@ main h2{
 
 .form-container button:hover{
 
-    transform:translateY(-2px);
+    transform:translateY(-1px);
 
     background:#ff7043;
 
@@ -408,6 +411,10 @@ main h2{
 }
 
 
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;
+}
 
 /* Fade In Animation */
 
@@ -426,4 +433,3 @@ body{
     }
 
 }
-

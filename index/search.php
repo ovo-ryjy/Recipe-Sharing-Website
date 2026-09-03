@@ -7,6 +7,7 @@
     </head>
 
     <body>
+        <?php include('../includes/header.php');?>
 
         <form action="../php/search.php" method="GET">
 

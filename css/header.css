@@ -7,7 +7,7 @@ header {
     align-items: center;
     justify-content: space-between;
     background: #FF8A65;
-    padding: 18px 30px;
+    padding: 12px 25px;
 }
 
 
@@ -73,5 +73,6 @@ header {
 }
 
 .profile-button:hover {
-    transform: scale(1.1);
+    transform: scale(1.02);
 }
+
