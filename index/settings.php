@@ -40,6 +40,12 @@ if (!isset($_SESSION['user_id'])) {
 
 <header>
 
+    <button class="back-button" 
+        onclick="window.location.href='../php/profile.php'"
+    >
+        ←
+    </button>
+
     <h1
         class="logo"
         data-i18n="settings"

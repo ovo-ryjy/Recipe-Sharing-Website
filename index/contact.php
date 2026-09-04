@@ -78,7 +78,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <button
         class="back-button"
         type="button"
-        onclick="history.back()"
+        onclick="window.location.href='settings.php'"
     >
         ←
     </button>
