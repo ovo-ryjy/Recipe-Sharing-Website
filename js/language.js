@@ -90,6 +90,11 @@ const translations = {
         new_email_placeholder: "Enter your new email",
         save_changes: "Save Changes",
 
+        email_error: "Please enter your email.",
+        email_invalid_error: "Please enter a valid email address.",
+        email_same_error: "The new email must be different from your current email.",
+        email_updated_successfully: "Email updated successfully.",
+
         contact_us: "Contact Us",
         contact_team: "Contact Our Team",
         name: "Name",
@@ -203,6 +208,11 @@ const translations = {
         new_email_placeholder: "请输入您的新邮箱",
         save_changes: "保存更改",
 
+        email_error: "请输入您的电子邮件地址。",
+        email_invalid_error: "请输入有效的电子邮件地址。",
+        email_same_error: "新电子邮件地址不能与当前电子邮件地址相同。",
+        email_updated_successfully: "电子邮件地址更新成功。",
+
         contact_us: "联系我们",
         contact_team: "联系我们的团队",
         name: "姓名",
@@ -315,6 +325,11 @@ const translations = {
         new_email: "E-mel Baharu",
         new_email_placeholder: "Masukkan e-mel baharu anda",
         save_changes: "Simpan Perubahan",
+
+        email_error: "Sila masukkan alamat e-mel anda.",
+        email_invalid_error: "Sila masukkan alamat e-mel yang sah.",
+        email_same_error: "Alamat e-mel baharu mestilah berbeza daripada alamat e-mel semasa.",
+        email_updated_successfully: "Alamat e-mel berjaya dikemas kini.",
 
         contact_us: "Hubungi Kami",
         contact_team: "Hubungi Pasukan Kami",

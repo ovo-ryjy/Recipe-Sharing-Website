@@ -433,3 +433,12 @@ body{
     }
 
 }
+
+/* Error Message */
+
+.form-container .error{
+    color:red;
+    text-align:left;
+    margin:8px 4px;
+    font-size:16px;
+}

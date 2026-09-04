@@ -104,12 +104,14 @@ addIngredientButton.addEventListener(
                 type="text"
                 name="ingredient_name[]"
                 placeholder="Ingredient"
+                data-i18n-placeholder="ingredient"
             >
 
             <input
                 type="text"
                 name="amount[]"
                 placeholder="Amount"
+                data-i18n-placeholder="amount"
             >
 
             <button
@@ -126,7 +128,12 @@ addIngredientButton.addEventListener(
             ingredientRow
         );
 
+        
+        // Apply current language to the new inputs
+        const language =
+            localStorage.getItem("language") || "en";
 
+        applyLanguage(language);
     }
 );
 
