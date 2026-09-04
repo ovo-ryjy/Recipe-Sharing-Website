@@ -21,7 +21,7 @@
 			$dbUser = 'root';
 			$dbPass = '';
 			$dbName = 'recipe_db';
-			$port = 3308;
+			$port = 3306;
 			$conn = mysqli_connect($dbHost, $dbUser, $dbPass, $dbName, $port);
 			
 			if(!$conn){

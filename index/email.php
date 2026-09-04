@@ -123,7 +123,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
 
                 alert(message);
-                window.location.href = 'settings.html';
+                window.location.href = 'settings.php';
             </script>
             ";
 

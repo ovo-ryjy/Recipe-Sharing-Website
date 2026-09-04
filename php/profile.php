@@ -32,7 +32,7 @@
         <button id="savedButton">★</button>
 
         <button id="settingsButton"
-            onclick="window.location.href='../index/settings.html'">
+            onclick="window.location.href='../index/settings.php'">
             ⚙
         </button>
 

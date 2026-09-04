@@ -12,9 +12,9 @@ profileButton.addEventListener("click", function () {
 });
 
 
-// Temporary navigation for buttons 
 document.getElementById("settingsButton").addEventListener("click", function () {
-    window.location.href = "settings.html";
+    window.location.href = "settings.php";
+
 });
 
 document.getElementById("loginButton").addEventListener("click", function () {

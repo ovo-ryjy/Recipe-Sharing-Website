@@ -465,3 +465,31 @@ body{
     margin-bottom: 20px;
     text-align: center;
 }
+
+/* Delete Account Page */
+
+.delete-warning {
+    background: #FFF3F3;
+    color: #C62828;
+    padding: 18px;
+    border-radius: 10px;
+    margin: 20px 0;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.form-container .cancel-button {
+    background: #999;
+}
+
+.form-container .cancel-button:hover {
+    background: #777;
+}
+
+.form-container .delete-account-button {
+    background: #D32F2F;
+}
+
+.form-container .delete-account-button:hover {
+    background: #B71C1C;
+}
