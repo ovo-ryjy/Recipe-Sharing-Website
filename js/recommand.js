@@ -49,10 +49,10 @@ function loadPost(){
 					favoriteAjax.open("GET", "favorite.php?recipe_id=" + recipeId, true);
 					favoriteAjax.send();
 					favoriteAjax.onreadystatechange = function(){
-						if(favoriteAjax.readyState == 4 && likeAjax.status == 200){
+						if(favoriteAjax.readyState == 4 && favoriteAjax.status == 200){
 							if(favoriteAjax.responseText == "stared"){
 								button.textContent = "★";
-							}else if(likeAjax.responseText == "unstared"){
+							}else if(favoriteAjax.responseText == "unstared"){
 								button.textContent = "☆";
 							}
 						}

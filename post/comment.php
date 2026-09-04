@@ -1,37 +1,3 @@
-<?php
-	$id = $_GET['id'];
-	
-	$dbHost = 'localhost';
-	$dbUser = 'root';
-	$dbPass = '';
-	$dbName = 'recipe_db';
-	$port = 3308;
-	$conn = mysqli_connect($dbHost, $dbUser, $dbPass, $dbName, $port);
-	
-	if(!$conn){
-		die('Could not connect to database: ' . mysqli_connect_error());
-	}else{
-		
-		//get comments
-		$sql = "SELECT users.username, users.profile_image,
-				comments.created_at, comments.comment_text
-				FROM comments
-				JOIN users
-					ON comments.user_id = users.user_id
-				WHERE recipe_id = '$id'";
-		
-		$result = mysqli_query($conn, $sql);
-		
-		$comments = [];
-		while($row = mysqli_fetch_assoc($result)){
-			$comments[] = $row;
-		}
-		
-		mysqli_close($conn);
-	}
-	
-?>
-
 <html lang = "en">
 <head>
 	<meta charset = "UTF-8">
@@ -39,13 +5,38 @@
 	<link rel = "stylesheet" href = "../css/style.css">
 </head>
 <body>
-	<div class = "container" id = "comment-container">
-		<form id = "comment-form">
-			<textarea id = "comment-field" placeholder = "Comment... "></textarea>
-			<input type = "submit" value = "Send">
+	<div class = "container" id = "comment-container"> <!-- Comment Section --->
+	
+		<form id = "comment-form"> <!--User Input Comment--->
+			<textarea id = "comment-field" placeholder = "Comment... " required></textarea>
+			<input type = "submit" value = "Send" disabled>
 		</form>
 		
+		<select id = "display-order" name = "displayOrder" onchange = "loadComments()"> <!--Selection for Comments Display Order--->
+			<option value = "newest">Newest</option>
+			<option value = "oldest">Oldest</option>
+		</select>
+		
+		<div class = "container" id = "comments"></div> <!-- Display Comments --->
+		
 	</div>
+	
+	<script>
+		function loadComments(){
+			var order = document.getElementById("display-order").value;
+			var ajax = new XMLHttpRequest();
+			ajax.open("GET", "getComments.php?id=<?php echo $id; ?>&displayOrder=" + order, true);
+			ajax.send();
+				
+			ajax.onreadystatechange = function(){
+				if(ajax.readyState == 4 && ajax.status == 200){
+					document.getElementById("comments").innerHTML = ajax.responseText;
+				}
+			};
+		}
+		
+		loadComments();
+	</script>
 	
 </body>
 </html>
