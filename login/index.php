@@ -35,8 +35,10 @@
 				$result = mysqli_query($conn, $query);
 				
 				if(mysqli_num_rows($result) === 1){
-					$_SESSION['username'] = $username;
-					$_SESSION['email'] = $email;
+					$row = mysqli_fetch_assoc($result);
+					$_SESSION['username'] = $row['username'];
+					$_SESSION['email'] = $row['email'];
+					$_SESSION['user_id'] = $row['user_id'];
 					
 					echo "<script>
 							alert('Login Successfully. ');

@@ -23,12 +23,12 @@
 					ORDER BY comments.created_at DESC";
 		}else{
 			$sql = "SELECT users.username, users.profile_image,
-				comments.created_at, comments.comment_text
-				FROM comments
-				JOIN users
-					ON comments.user_id = users.user_id
-				WHERE recipe_id = '$id'
-				ORDER BY comments.created_at ASC";
+					comments.created_at, comments.comment_text
+					FROM comments
+					JOIN users
+						ON comments.user_id = users.user_id
+					WHERE recipe_id = '$id'
+					ORDER BY comments.created_at ASC";
 		}
 		
 		$result = mysqli_query($conn, $sql);

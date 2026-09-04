@@ -1,3 +1,30 @@
+<?php
+	session_start();
+	
+	if($_SERVER['REQUEST_METHOD'] == 'POST'){
+		$comment_text = $_POST['comment_text'];
+		$user_id = $_SESSION['user_id'];
+		$id = $_GET['id'];
+		if(trim($comment_text) !== ""){
+			$dbHost = 'localhost';
+			$dbUser = 'root';
+			$dbPass = '';
+			$dbName = 'recipe_db';
+			$port = 3308;
+			$conn = mysqli_connect($dbHost, $dbUser, $dbPass, $dbName, $port);
+				
+			if(!$conn){
+				die('Could not connect to database: ' . mysqli_connect_error());
+			}else{
+				$sql = "INSERT INTO comments (recipe_id, user_id, comment_text) VALUES ('$id', '$user_id', '$comment_text')";
+				$result = mysqli_query($conn, $sql);
+			}
+			
+			mysqli_close($conn);
+		}
+	}
+?>
+
 <html lang = "en">
 <head>
 	<meta charset = "UTF-8">
@@ -7,9 +34,9 @@
 <body>
 	<div class = "container" id = "comment-container"> <!-- Comment Section --->
 	
-		<form id = "comment-form"> <!--User Input Comment--->
-			<textarea id = "comment-field" placeholder = "Comment... " required></textarea>
-			<input type = "submit" value = "Send" disabled>
+		<form id = "comment-form" method = "post"> <!--User Input Comment--->
+			<textarea id = "comment-text" name = "comment_text" placeholder = "Comment... " oninput = "checkComment()"></textarea>
+			<input type = "submit" id = "send-comment-btn" value = "Send" disabled>
 		</form>
 		
 		<select id = "display-order" name = "displayOrder" onchange = "loadComments()"> <!--Selection for Comments Display Order--->
@@ -21,22 +48,7 @@
 		
 	</div>
 	
-	<script>
-		function loadComments(){
-			var order = document.getElementById("display-order").value;
-			var ajax = new XMLHttpRequest();
-			ajax.open("GET", "getComments.php?id=<?php echo $id; ?>&displayOrder=" + order, true);
-			ajax.send();
-				
-			ajax.onreadystatechange = function(){
-				if(ajax.readyState == 4 && ajax.status == 200){
-					document.getElementById("comments").innerHTML = ajax.responseText;
-				}
-			};
-		}
-		
-		loadComments();
-	</script>
+	<script src = "../js/comment.js"></script>
 	
 </body>
 </html>
