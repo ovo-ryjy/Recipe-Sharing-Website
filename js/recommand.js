@@ -4,44 +4,62 @@ window.addEventListener("load", function(){
 
 function loadPost(){
 	
-	fetch("getReceipt.php")
-		.then(response => response.json())
-		.then(posts => {
-			let recommand = document.getElementById("recommand-container");
+	var ajax = new XMLHttpRequest();
+	ajax.open("GET", "getRecipes.php", true);
+	ajax.send();
+		
+	ajax.onreadystatechange = function(){
+		if(ajax.readyState == 4 && ajax.status == 200){
+			document.getElementById("recommand-post-container").innerHTML = ajax.responseText;
 			
-			posts.forEach(function(post){
-				
+			var likeBtn = document.querySelectorAll(".like-btn");
 			
-				let article = document.createElement("article");
-				article.className = "recommand-post";
-				article.onclick = function(){
-					location.href = "../recipe.php?id=" + ${post.recipe_id};
-				}
-				
-				let likeBtn = document.createElement("button");
-				likeBtn.className = "recommand-post-btn";
-				likeBtn.id = "like-btn";
-				likeBtn.onclick = addLike;
-				
-				
-				let favoriteBtn = document.createElement("button");
-				favoriteBtn.className = "recommand-post-btn";
-				favoriteBtn.id = "favorite-btn";
-				favoriteBtn.onclick = addFavorite;
-				
-				
-				
-				recommand.appendChild(article);
-			});
+			likeBtn.forEach(function(button){
+				button.addEventListener("click", function(event){
+					event.preventDefault();
+					event.stopPropagation();
 					
-		});
+					var recipeId = button.dataset.recipeId;
+					
+					var likeAjax = new XMLHttpRequest();
+					likeAjax.open("GET", "like.php?recipe_id=" + recipeId, true);
+					likeAjax.send();
+					likeAjax.onreadystatechange = function(){
+						if(likeAjax.readyState == 4 && likeAjax.status == 200){
+							if(likeAjax.responseText == "liked"){
+								button.textContent = "♥";
+							}else if(likeAjax.responseText == "unliked"){
+								button.textContent = "♡";
+							}
+						}
+					};
+				});
+			});
+				
+			var favoriteBtn = document.querySelectorAll(".favorite-btn");
+			
+			favoriteBtn.forEach(function(button){
+				button.addEventListener("click", function(event){
+					event.preventDefault();
+					event.stopPropagation();
+					
+					var recipeId = button.dataset.recipeId;
+					
+					var favoriteAjax = new XMLHttpRequest();
+					favoriteAjax.open("GET", "favorite.php?recipe_id=" + recipeId, true);
+					favoriteAjax.send();
+					favoriteAjax.onreadystatechange = function(){
+						if(favoriteAjax.readyState == 4 && likeAjax.status == 200){
+							if(favoriteAjax.responseText == "stared"){
+								button.textContent = "★";
+							}else if(likeAjax.responseText == "unstared"){
+								button.textContent = "☆";
+							}
+						}
+					};
+				});
+			});
+		}
+	};
+}
 	
-}
-
-function addLike(){
-	
-}
-
-function addFavorite(){
-	this.classList.toggle("favorite");
-}
