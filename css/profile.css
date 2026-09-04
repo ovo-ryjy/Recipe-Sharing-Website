@@ -442,3 +442,26 @@ body{
     margin:8px 4px;
     font-size:16px;
 }
+
+/* Contact Success Message */
+
+.success-message {
+    background-color: #E8F5E9;
+    color: #2E7D32;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+
+/* Contact Error Message */
+
+.error-message {
+    background-color: #FFEBEE;
+    color: #C62828;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+}
