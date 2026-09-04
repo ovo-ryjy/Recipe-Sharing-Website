@@ -75,7 +75,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Delete Account</title>
+    <title data-i18n="delete_account">Delete Account</title>
 
     <link
         rel="stylesheet"
@@ -97,18 +97,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         ←
     </button>
 
-    <h1>Delete Account</h1>
+    <h1 data-i18n="delete_account">Delete Account</h1>
 
 </header>
 
 
 <main class="form-container">
 
-    <h2>Delete Your Account</h2>
+    <h2 data-i18n="delete_your_account">Delete Your Account</h2>
 
-    <p class="delete-warning">
-        Are you sure you want to delete your account?
-        This action cannot be undone.
+    <p class="delete-warning"
+        data-i18n="delete_confirmation">
+        Are you sure you want to delete your account? This action cannot be undone.
     </p>
 
 
@@ -131,6 +131,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             type="button"
             class="cancel-button"
             onclick="window.location.href='settings.php'"
+            data-i18n="cancel"
         >
             Cancel
         </button>
@@ -139,6 +140,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <button
             type="submit"
             class="delete-account-button"
+            data-i18n="delete_my_account"
         >
             Delete My Account
         </button>
@@ -147,13 +149,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 </main>
 
+<script src="../js/language.js"></script>
 
 <script>
 
 function confirmDelete() {
 
+    const language = localStorage.getItem("language") || "en";
+
     return confirm(
-        "Are you sure you want to permanently delete your account?"
+        translations[language].permanent_delete_confirmation
     );
 
 }

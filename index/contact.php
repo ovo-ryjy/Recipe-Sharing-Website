@@ -62,7 +62,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Contact Us</title>
+    <title data-i18n="contact_us">Contact Us</title>
 
     <!-- Profile CSS -->
     <link rel="stylesheet" href="../css/profile.css">
@@ -83,14 +83,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         ←
     </button>
 
-    <h1>Contact Us</h1>
+    <h1 data-i18n="contact_us">Contact Us</h1>
 
 </header>
 
 
 <main class="form-container">
 
-    <h2>Contact Our Team</h2>
+    <h2 data-i18n="contact_team">Contact Our Team</h2>
 
 
     <!-- Success Message -->
@@ -120,7 +120,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <form method="POST" action="contact.php">
 
 
-        <label for="name">
+        <label for="name"
+            data-i18n="name">
             Name
         </label>
 
@@ -129,12 +130,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             id="name"
             name="name"
             placeholder="Enter your name"
+            data-i18n-placeholder="name_placeholder"
             value="<?php echo htmlspecialchars($name ?? ""); ?>"
             required
         >
 
 
-        <label for="email">
+        <label for="email"
+            data-i18n="email">
             Email
         </label>
 
@@ -143,12 +146,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             id="email"
             name="email"
             placeholder="Enter your email"
+            data-i18n-placeholder="email_placeholder"
             value="<?php echo htmlspecialchars($email ?? ""); ?>"
             required
         >
 
 
-        <label for="message">
+        <label for="message"
+            data-i18n="message">
             Message
         </label>
 
@@ -156,12 +161,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             id="message"
             name="message"
             placeholder="Type your message here..."
+            data-i18n-placeholder="message_placeholder"
             rows="6"
             required
         ><?php echo htmlspecialchars($message ?? ""); ?></textarea>
 
 
-        <button type="submit">
+        <button type="submit"
+            data-i18n="send_message">
             Send Message
         </button>
 
@@ -170,6 +177,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 </main>
 
+<script src="../js/language.js"></script>
 
 </body>
 

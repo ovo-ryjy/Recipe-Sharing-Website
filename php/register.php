@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $dbUser = 'root';
         $dbPass = '';
         $dbName = 'recipe_db';
-        $port = 3306;
+        $port = 3308;
 
         $conn = mysqli_connect(
             $dbHost,

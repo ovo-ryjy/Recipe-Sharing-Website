@@ -112,8 +112,10 @@ const translations = {
 
         delete_account: "Delete Account",
         delete_your_account: "Delete Your Account",
-        delete_warning: "This action cannot be undone.",
+        delete_confirmation: "Are you sure you want to delete your account? This action cannot be undone.",
         delete_my_account: "Delete My Account",
+        cancel: "Cancel",
+        permanent_delete_confirmation: "Are you sure you want to permanently delete your account?",
 
         logout: "Logout",
     },
@@ -230,8 +232,10 @@ const translations = {
 
         delete_account: "删除账号",
         delete_your_account: "删除您的账号",
-        delete_warning: "此操作无法撤销。",
+        delete_confirmation: "您确定要删除您的账号吗？此操作无法撤销。",
         delete_my_account: "删除我的账号",
+        cancel: "取消",
+        permanent_delete_confirmation: "您确定要永久删除您的账号吗？",
 
         logout: "登出",
     },
@@ -348,8 +352,10 @@ const translations = {
 
         delete_account: "Padam Akaun",
         delete_your_account: "Padam Akaun Anda",
-        delete_warning: "Tindakan ini tidak boleh dibuat asal.",
+        delete_confirmation: "Adakah anda pasti mahu memadam akaun anda? Tindakan ini tidak boleh dibuat asal.",
         delete_my_account: "Padam Akaun Saya",
+        cancel: "Batal",
+        permanent_delete_confirmation: "Adakah anda pasti mahu memadam akaun anda secara kekal?",
 
         logout: "Log Keluar",
     }
