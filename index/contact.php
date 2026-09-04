@@ -5,12 +5,15 @@ $errorMessage = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    require_once "includes/db.php";
+    // Connect to the database
+    require_once "../includes/db.php";
 
-    $name = trim($_POST["name"]);
-    $email = trim($_POST["email"]);
-    $message = trim($_POST["message"]);
+    // Get form data
+    $name = trim($_POST["name"] ?? "");
+    $email = trim($_POST["email"] ?? "");
+    $message = trim($_POST["message"] ?? "");
 
+    // Validate form data
     if ($name == "" || $email == "" || $message == "") {
 
         $errorMessage = "Please fill in all fields.";
@@ -21,6 +24,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     } else {
 
+        // Insert the contact message into the database
         $stmt = $conn->prepare(
             "INSERT INTO contact_messages (name, email, message)
              VALUES (?, ?, ?)"
@@ -31,6 +35,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if ($stmt->execute()) {
 
             $successMessage = "Your message has been sent successfully!";
+
+            // Clear form after successful submission
+            $name = "";
+            $email = "";
+            $message = "";
 
         } else {
 
@@ -49,89 +58,118 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Contact Us</title>
+    <title>Contact Us</title>
 
-<link rel="stylesheet" href="css/style.css">
+    <!-- Profile CSS -->
+    <link rel="stylesheet" href="../css/profile.css">
 
 </head>
 
+
 <body>
+
 
 <header class="settings-header">
 
-<button class="back-button" onclick="history.back()">←</button>
+    <button
+        class="back-button"
+        type="button"
+        onclick="history.back()"
+    >
+        ←
+    </button>
 
-<h1>Contact Us</h1>
+    <h1>Contact Us</h1>
 
 </header>
 
 
 <main class="form-container">
 
-<h2>Contact Our Team</h2>
+    <h2>Contact Our Team</h2>
 
 
-<?php if ($successMessage != ""): ?>
+    <!-- Success Message -->
 
-<p class="success-message">
-    <?php echo $successMessage; ?>
-</p>
+    <?php if ($successMessage != ""): ?>
 
-<?php endif; ?>
+        <p class="success-message">
+            <?php echo htmlspecialchars($successMessage); ?>
+        </p>
 
-
-<?php if ($errorMessage != ""): ?>
-
-<p class="error-message">
-    <?php echo $errorMessage; ?>
-</p>
-
-<?php endif; ?>
+    <?php endif; ?>
 
 
-<form method="POST" action="contact.php">
+    <!-- Error Message -->
 
-<label>Name</label>
+    <?php if ($errorMessage != ""): ?>
 
-<input
-    type="text"
-    name="name"
-    placeholder="Enter your name"
-    required
->
+        <p class="error-message">
+            <?php echo htmlspecialchars($errorMessage); ?>
+        </p>
 
-
-<label>Email</label>
-
-<input
-    type="email"
-    name="email"
-    placeholder="Enter your email"
-    required
->
+    <?php endif; ?>
 
 
-<label>Message</label>
+    <!-- Contact Form -->
 
-<textarea
-    name="message"
-    placeholder="Type your message here..."
-    rows="6"
-    required
-></textarea>
+    <form method="POST" action="contact.php">
 
 
-<button type="submit">
-    Send Message
-</button>
+        <label for="name">
+            Name
+        </label>
 
-</form>
+        <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your name"
+            value="<?php echo htmlspecialchars($name ?? ""); ?>"
+            required
+        >
+
+
+        <label for="email">
+            Email
+        </label>
+
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            value="<?php echo htmlspecialchars($email ?? ""); ?>"
+            required
+        >
+
+
+        <label for="message">
+            Message
+        </label>
+
+        <textarea
+            id="message"
+            name="message"
+            placeholder="Type your message here..."
+            rows="6"
+            required
+        ><?php echo htmlspecialchars($message ?? ""); ?></textarea>
+
+
+        <button type="submit">
+            Send Message
+        </button>
+
+
+    </form>
 
 </main>
+
 
 </body>
 
