@@ -14,7 +14,7 @@
 	}else{
 		
 		if($order === "newest"){
-			$sql = "SELECT users.username, users.profile_image,
+			$sql = "SELECT users.username, 
 					comments.created_at, comments.comment_text
 					FROM comments
 					JOIN users
@@ -22,7 +22,7 @@
 					WHERE comments.recipe_id = '$id'
 					ORDER BY comments.created_at DESC";
 		}else{
-			$sql = "SELECT users.username, users.profile_image,
+			$sql = "SELECT users.username,
 					comments.created_at, comments.comment_text
 					FROM comments
 					JOIN users
@@ -34,10 +34,9 @@
 		$result = mysqli_query($conn, $sql);
 		
 		while($row = mysqli_fetch_assoc($result)){
-			echo '<article class = "recommand-post">';
-			echo '<img src ="' . $row['profile_image'] . '">';
+			echo '<article class = "comment">';
 			echo '<h3>' . $row['username'] . '</h3>';
-			echo '<p>Comment at ' . $row['created_at'] . '</p>';
+			echo '<p class = "time">Comment at ' . $row['created_at'] . '</p>';
 			echo '<p>' . $row['comment_text'] . '</p>';
 			echo '</article>';
 		}
