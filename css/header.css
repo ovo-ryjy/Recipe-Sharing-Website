@@ -2,6 +2,16 @@
    Header
    ===================================== */
 
+/* Hide scrollbar but still allow scrolling */
+html,body{
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+}
+
+body::-webkit-scrollbar{
+    display:none;
+}
+
 header {
     display: flex;
     align-items: center;
