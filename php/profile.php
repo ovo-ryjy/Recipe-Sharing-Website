@@ -22,11 +22,6 @@
             ＋
         </button>
 
-        <button id="loginButton"
-            onclick="window.location.href='profile.php'">
-            Profile
-        </button>
-
         <button id="favoriteButton">♥</button>
 
         <button id="savedButton">★</button>

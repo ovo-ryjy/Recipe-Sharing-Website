@@ -10,6 +10,7 @@ header {
     padding: 12px 25px;
 	position: sticky;
 	top: 0;
+    z-index: 9999;
 }
 
 
@@ -22,6 +23,7 @@ header {
     font-size: 30px;
     font-weight: bold;
     cursor: pointer;
+    margin:0;
 }
 
 
