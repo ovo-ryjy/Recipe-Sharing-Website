@@ -8,8 +8,10 @@ header {
     justify-content: space-between;
     background: #FF8A65;
     padding: 12px 25px;
+	
 	position: sticky;
 	top: 0;
+	z-index: 1000;
 }
 
 

@@ -15,7 +15,7 @@
 
 	<div class = "container" id = "recommand-container">
 		<h1>Recommanded Recipes</h1>
-		<div class = "container" id = "recommand-post-container"></div> <!--display the simple post--->
+		<div id = "recommand-post-container"></div> <!--display the simple post--->
 	</div>
 
 	<script src = "../js/recommand.js"></script>
