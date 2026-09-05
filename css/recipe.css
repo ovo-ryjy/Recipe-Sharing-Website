@@ -26,6 +26,14 @@ body{
 	margin: 2px 0;
 }
 
+img{
+    width: 100%;
+    max-width: 800px;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
 .time, #recipe-info{
 	font-size: 12px;
 	
