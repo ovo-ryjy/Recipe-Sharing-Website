@@ -58,10 +58,18 @@ body{
 /* Recommand Post */
 
 #recommand-container{
-	padding-top:15px;
+	height: auto;
+    display: block;
+    padding: 20px;
+}
+
+#recommand-container h1 {
+    text-align: center;
+    margin-bottom: 20px;
 }
 
 #recommand-post-container{
+	
 	display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 15px;
