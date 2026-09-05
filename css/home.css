@@ -1,0 +1,132 @@
+body{
+
+    margin:0;
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    background:#FFF8F2;
+
+    color:#333;
+
+}
+
+/* Home Page */
+
+.container {
+	
+	height: 200px;
+	
+	display: flex;
+	
+	flex-direction: column;
+	
+	justify-content: center;
+	
+	align-items: center;
+	
+	gap: 10px;
+
+}
+
+/* Search Bar */
+
+.search-bar {
+    width: 250px;
+    padding: 10px;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+.search-bar:hover {
+    background: #FFF1EA;
+}
+
+.search-bar:focus {
+    border: 2px solid #e45428;
+    outline: none;
+}
+
+#home-search{
+	
+	width: 500px;
+	
+}
+
+/* Recommand Post */
+
+#recommand-container{
+	height: auto;
+    display: block;
+    padding: 20px;
+}
+
+#recommand-container h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#recommand-post-container{
+	
+	display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    align-items: start;
+	padding: 0 20px;
+}
+
+.recommand-post{
+	background-color: white;
+	border-radius: 10px;
+	cursor: pointer;
+	
+	margin-bottom: 15px;
+    break-inside: avoid;
+
+    transition: transform 0.3s ease;
+}
+
+.recommand-post:hover {
+    transform: scale(1.03);
+}
+
+.recommand-post img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.recommand-post h3,
+.recommand-post p{
+	padding-left: 10px;
+	padding-right: 10px;
+	margin-bottom: 5px;
+}
+
+.recommand-post p{
+	margin-top: 0;	
+	font-size: 14px;
+}
+
+.recommand-post-btn{
+	border: none;
+	background: transparent;
+	font-size: 25px;
+	cursor: pointer;
+	
+	transition: transform 0.3s ease;
+}
+
+.recommand-post-btn:hover{
+	transform: scale(1.1);
+}
+
+.like-btn{
+	color: #FF8FA3;
+}
+
+.favorite-btn{
+	color: #FFD166;
+}

@@ -28,9 +28,6 @@ body{
 
 }
 
-
-/* Home Page */
-
 .container {
 	
 	height: 200px;
@@ -46,13 +43,6 @@ body{
 	gap: 10px;
 
 }
-
-#home-search{
-	
-	width:500px;
-	
-}
-
 
 /* Navigation */
 

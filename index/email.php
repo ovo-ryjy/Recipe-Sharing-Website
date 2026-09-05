@@ -161,7 +161,11 @@ mysqli_close($conn);
 
 <header class="settings-header">
 
-    <button class="back-button" onclick="history.back()">←</button>
+    <button class="back-button" 
+        onclick="window.location.href='settings.php'"
+    >
+        ←
+    </button>
 
     <h1 data-i18n="email">
         Email
