@@ -3,7 +3,11 @@
 	
 	$recipe_id = $_GET["recipe_id"];
 	
-	$user_id = $_SESSION['user_id'];
+	if(isset($_SESSION['user_id'])){
+		$user_id = $_SESSION['user_id'];
+	}else{
+		$user_id = "";
+	}
 	
 	$dbHost = 'localhost';
 	$dbUser = 'root';
@@ -17,16 +21,16 @@
 	}else{
 		$sql = "SELECT * FROM star WHERE user_id = '$user_id' AND recipe_id = '$recipe_id'";
 		if(mysqli_num_rows(mysqli_query($conn, $sql)) > 0){
-			$sql = "INSERT INTO star(recipe_id, user_id) VALUES('$recipe_id', '$user_id')";
+			$sql = "DELETE FROM star WHERE user_id = '$user_id' AND recipe_id = '$recipe_id'";
 			if(mysqli_query($conn, $sql)){
-				echo "stared";
+				echo "unstared";
 			}else{
 				echo "error";
 			}
 		}else{
-			$sql = "DELETE FROM star WHERE user_id = '$user_id' AND recipe_id = '$recipe_id'";
+			$sql = "INSERT INTO star(recipe_id, user_id) VALUES('$recipe_id', '$user_id')";
 			if(mysqli_query($conn, $sql)){
-				echo "unstared";
+				echo "stared";
 			}else{
 				echo "error";
 			}

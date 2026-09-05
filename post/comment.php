@@ -1,6 +1,4 @@
 <?php
-	session_start();
-	
 	if($_SERVER['REQUEST_METHOD'] == 'POST'){
 		$comment_text = $_POST['comment_text'];
 		$user_id = $_SESSION['user_id'];
@@ -29,7 +27,6 @@
 <head>
 	<meta charset = "UTF-8">
 	<meta name = "viewport" content = "width=device-width, initial-scale=1.0">
-	<link rel = "stylesheet" href = "../css/style.css">
 </head>
 <body>
 	<div class = "container" id = "comment-container"> <!-- Comment Section --->
@@ -48,6 +45,7 @@
 		
 	</div>
 	
+	<script>var recipeId = <?php echo $id; ?>;</script>
 	<script src = "../js/comment.js"></script>
 	
 </body>

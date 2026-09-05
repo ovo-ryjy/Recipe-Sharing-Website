@@ -21,7 +21,7 @@
 					ON recipes.user_id = users.user_id
 				JOIN recipe_images
 					ON recipes.recipe_id = recipe_images.recipe_id
-				WHERE recipesrecipe_id = '$id'";
+				WHERE recipes.recipe_id = '$id'";
 		
 		$result = mysqli_query($conn, $sql);
 		$recipe = mysqli_fetch_assoc($result);
@@ -30,8 +30,8 @@
 		$sql = "SELECT ingredients.ingredient_name, recipe_ingredients.amount 
 						FROM recipe_ingredients 
 						JOIN ingredients
-							ON recipe_ingredients.ingredient_id = ingrediants.ingredient_id
-						WHERE recipe_id = '$id'";
+							ON recipe_ingredients.ingredient_id = ingredients.ingredient_id
+						WHERE recipe_ingredients.recipe_id = '$id'";
 		
 		$result = mysqli_query($conn, $sql);
 		
@@ -49,23 +49,22 @@
 <head>
 	<meta charset = "UTF-8">
 	<meta name = "viewport" content = "width=device-width, initial-scale=1.0">
-	<link rel = "stylesheet" href = "../css/style.css">
 	<title><?php echo $recipe['recipe_name'] . ' posted by ' . $recipe['username'];?></title> 
 </head>
 <body>
 	<?php include('../includes/header.php');?>
 	
-	<h1><?php $recipe['recipe_name'];?></h1>
+	<h1><?php echo $recipe['recipe_name'];?></h1>
 	<p>posted by <?php echo $recipe['username'];?></p>
 	<?php
-		if(recipe['updated_at'] === null){
-			echo "<p id = 'time'>created at <?php echo recipe['created_at'];?></p>";
+		if($recipe['updated_at'] === null){
+			echo "<p id = 'time'>created at " . $recipe['created_at'] . "</p>";
 		}else{
-			echo "<p id = 'time'>updated at <?php echo recipe['updated_at'];?></p>";
+			echo "<p id = 'time'>updated at " . $recipe['updated_at'] . "</p>";
 		}
 	?>
 		
-	<image src = "<?php echo $recipe['image_path'];?>">
+	<img src = "<?php echo $recipe['image_path'];?>">
 	<p>
 		========== Ingredients ==========<br>
 		<?php forEach($ingredients as $ingredient){
@@ -75,7 +74,7 @@
 	</p>
 	<p>
 		Step:
-		<?php echo recipe['step'];?>
+		<?php echo $recipe['step'];?>
 	</p>
 	<div id = "comment-container">
 		<?php include('comment.php');?>

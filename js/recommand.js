@@ -5,7 +5,7 @@ window.addEventListener("load", function(){
 function loadPost(){
 	
 	var ajax = new XMLHttpRequest();
-	ajax.open("GET", "getRecipes.php", true);
+	ajax.open("GET", "../post/getRecipes.php", true);
 	ajax.send();
 		
 	ajax.onreadystatechange = function(){
@@ -22,7 +22,7 @@ function loadPost(){
 					var recipeId = button.dataset.recipeId;
 					
 					var likeAjax = new XMLHttpRequest();
-					likeAjax.open("GET", "like.php?recipe_id=" + recipeId, true);
+					likeAjax.open("GET", "../post/like.php?recipe_id=" + recipeId, true);
 					likeAjax.send();
 					likeAjax.onreadystatechange = function(){
 						if(likeAjax.readyState == 4 && likeAjax.status == 200){
@@ -46,7 +46,7 @@ function loadPost(){
 					var recipeId = button.dataset.recipeId;
 					
 					var favoriteAjax = new XMLHttpRequest();
-					favoriteAjax.open("GET", "favorite.php?recipe_id=" + recipeId, true);
+					favoriteAjax.open("GET", "../post/favorite.php?recipe_id=" + recipeId, true);
 					favoriteAjax.send();
 					favoriteAjax.onreadystatechange = function(){
 						if(favoriteAjax.readyState == 4 && favoriteAjax.status == 200){

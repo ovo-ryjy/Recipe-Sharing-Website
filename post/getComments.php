@@ -19,7 +19,7 @@
 					FROM comments
 					JOIN users
 						ON comments.user_id = users.user_id
-					WHERE recipe_id = '$id'
+					WHERE comments.recipe_id = '$id'
 					ORDER BY comments.created_at DESC";
 		}else{
 			$sql = "SELECT users.username, users.profile_image,
@@ -27,7 +27,7 @@
 					FROM comments
 					JOIN users
 						ON comments.user_id = users.user_id
-					WHERE recipe_id = '$id'
+					WHERE comments.recipe_id = '$id'
 					ORDER BY comments.created_at ASC";
 		}
 		

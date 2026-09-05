@@ -11,7 +11,7 @@ function checkComment(){
 function loadComments(){
 	var order = document.getElementById("display-order").value;
 	var ajax = new XMLHttpRequest();
-	ajax.open("GET", "getComments.php?id=<?php echo $id; ?>&displayOrder=" + order, true);
+	ajax.open("GET", "getComments.php?id=" + recipeId + "&displayOrder=" + order, true);
 	ajax.send();
 				
 	ajax.onreadystatechange = function(){
