@@ -22,9 +22,11 @@
             ＋
         </button>
 
-        <button id="favoriteButton">♥</button>
+        <button id="favoriteButton"
+            onclick="window.location.href='../index/likes.php'">♥</button>
 
-        <button id="savedButton">★</button>
+        <button id="savedButton"
+            onclick="window.location.href='../index/favorite.php'">★</button>
 
         <button id="settingsButton"
             onclick="window.location.href='../index/settings.php'">
