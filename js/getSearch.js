@@ -68,6 +68,11 @@ function setupLikeButtons(){
 
             event.stopPropagation();
 
+            // Check login
+            if(button.dataset.loggedIn === "0"){
+                window.location.href = "../php/login.php";
+                return;
+            }
 
             var recipeId =
                 button.dataset.recipeId;
@@ -144,6 +149,11 @@ function setupFavoriteButtons(){
 
             event.stopPropagation();
 
+            // Check login
+            if(button.dataset.loggedIn === "0"){
+                window.location.href = "../php/login.php";
+                return;
+            }
 
             var recipeId =
                 button.dataset.recipeId;

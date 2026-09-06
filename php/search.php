@@ -2,12 +2,13 @@
 
 session_start();
 
-// Check login
-if(isset($_SESSION['user_id'])){
+// Check login status
+$is_logged_in = isset($_SESSION['user_id']);
+
+if($is_logged_in){
     $user_id = $_SESSION['user_id'];
 }else{
-    echo "Please login first.";
-    exit();
+    $user_id = 0;
 }
 
 // Connect database
@@ -117,51 +118,64 @@ if($cookingMethod != ''){
 
 // Execute query
 $result = mysqli_query($conn, $sql);
-	
-	if(!$result){
-		die(mysqli_error($conn));
-	}
-	
-	if(mysqli_num_rows($result) == 0){
-		
-		echo '<p>No recipes found.</p>';
-		
-	}else{
-		
-		while($row = mysqli_fetch_assoc($result)){
-			
-			// Check Like
-			if($row['user_liked'] == 1){
-				$likeIcon = "♥";
-			}else{
-				$likeIcon = "♡";
-			}
-			
-			// Check Favorite
-			if($row['user_favorited'] == 1){
-				$favoriteIcon = "★";
-			}else{
-				$favoriteIcon = "☆";
-			}
-			
-			$location = "../post/recipe.php?id=" . $row['recipe_id'];
-			
-			echo '<article class="recommand-post" onclick="window.location.href=\'' . $location . '\'">';
-			
-			echo '<img src="' . $row['image_path'] . '">';
-			
-			echo '<h3>' . $row['recipe_name'] . '</h3>';
-			
-			echo '<p>' . $row['username'] . '</p>';
-			
-			echo '<button class="recommand-post-btn like-btn" data-recipe-id="' . $row['recipe_id'] . '">' . $likeIcon . '</button>';
-			
-			echo '<button class="recommand-post-btn favorite-btn" data-recipe-id="' . $row['recipe_id'] . '">' . $favoriteIcon . '</button>';
-			
-			echo '</article>';
-		}
-	}
 
-	mysqli_free_result($result);
-	mysqli_close($conn);
+if(!$result){
+    die(mysqli_error($conn));
+}
+
+
+if(mysqli_num_rows($result) == 0){
+
+    echo '<p>No recipes found.</p>';
+
+}else{
+
+    while($row = mysqli_fetch_assoc($result)){
+
+        // Check Like
+        if($row['user_liked'] == 1){
+            $likeIcon = "♥";
+        }else{
+            $likeIcon = "♡";
+        }
+
+        // Check Favorite
+        if($row['user_favorited'] == 1){
+            $favoriteIcon = "★";
+        }else{
+            $favoriteIcon = "☆";
+        }
+
+        $location = "../post/recipe.php?id=" . $row['recipe_id'];
+
+        echo '<article class="recommand-post" onclick="window.location.href=\'' . $location . '\'">';
+
+        echo '<img src="' . $row['image_path'] . '">';
+
+        echo '<h3>' . $row['recipe_name'] . '</h3>';
+
+        echo '<p>' . $row['username'] . '</p>';
+
+        echo '<button 
+                class="recommand-post-btn like-btn" 
+                data-recipe-id="' . $row['recipe_id'] . '"
+                data-logged-in="' . ($is_logged_in ? '1' : '0') . '">'
+                . $likeIcon .
+              '</button>';
+
+        echo '<button 
+                class="recommand-post-btn favorite-btn" 
+                data-recipe-id="' . $row['recipe_id'] . '"
+                data-logged-in="' . ($is_logged_in ? '1' : '0') . '">'
+                . $favoriteIcon .
+              '</button>';
+
+        echo '</article>';
+    }
+}
+
+
+mysqli_free_result($result);
+mysqli_close($conn);
+
 ?>
