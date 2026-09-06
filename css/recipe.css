@@ -349,6 +349,11 @@ p{
     background: #ff7043;
 }
 
+#send-comment-btn:disabled {
+	color: #F5F5F5;
+    background: #c97962;
+}
+
 #display-order {
     margin: 10px 0;
     
