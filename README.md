@@ -3,6 +3,9 @@
 # Video
 https://drive.google.com/file/d/1xdyIIrwMRooIQ2ItR2KOrOU3rvkA6Owv/view?usp=drivesdk
 
+# pdf
+https://drive.google.com/file/d/1phmgf3bDxAmssX-5E6Y19kkdMFBVYbCo/view?usp=drive_link
+
 Click the php folder will turn to the home page to start
 http://localhost/UECS2194_Web_Application_Development/Recipe_Sharing_Website/Recipe_Sharing_Website/php/index.php
 
