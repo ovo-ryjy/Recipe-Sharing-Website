@@ -54,3 +54,4 @@ function selectCookingMethod(button){
         document.getElementsByName('cookingMethod')[0].value = value;
     }
 }
+

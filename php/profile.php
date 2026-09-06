@@ -8,7 +8,7 @@
 
     <link rel = "stylesheet" href = "../css/home.css">
     <link rel = "stylesheet" href = "../css/recipe.css">
-    <link rel="stylesheet" href="../css/profile.css">
+    <link rel = "stylesheet" href = "../css/profile.css">
 </head>
 
 <body>
