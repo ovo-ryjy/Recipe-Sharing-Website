@@ -1,23 +1,30 @@
 <?php
 	if($_SERVER['REQUEST_METHOD'] == 'POST'){
 		$comment_text = $_POST['comment_text'];
-		$user_id = $_SESSION['user_id'];
+		
+		if(isset($_SESSION['user_id'])){
+			$user_id = $_SESSION['user_id'];
+		}else{
+			$user_id = "";
+		}
+		
 		$id = $_GET['id'];
 		if(trim($comment_text) !== ""){
+			
 			$dbHost = 'localhost';
 			$dbUser = 'root';
 			$dbPass = '';
 			$dbName = 'recipe_db';
 			$port = 3308;
 			$conn = mysqli_connect($dbHost, $dbUser, $dbPass, $dbName, $port);
-				
+					
 			if(!$conn){
 				die('Could not connect to database: ' . mysqli_connect_error());
 			}else{
 				$sql = "INSERT INTO comments (recipe_id, user_id, comment_text) VALUES ('$id', '$user_id', '$comment_text')";
 				$result = mysqli_query($conn, $sql);
 			}
-			
+				
 			mysqli_close($conn);
 		}
 	}
