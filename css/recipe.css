@@ -1,8 +1,18 @@
+/* Hide scrollbar but still allow scrolling */
+html,body{
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+}
+
+body::-webkit-scrollbar{
+    display:none;
+}
+
 body{
 
     margin:0;
 
-    font-family:Arial, Helvetica, sans-serif;
+    font-family:"Segoe UI", Arial, Helvetica, sans-serif;
 
     background:#FFF8F2;
 
@@ -23,26 +33,270 @@ body{
 }
 
 .recipe-container #recipe-info{
-	margin: 2px 0;
+	margin-top: 8px;
 }
 
-img{
-    width: 100%;
-    max-width: 800px;
-    height: 500px;
-    object-fit: cover;
-    border-radius: 15px;
+
+/* =====================================
+   RECIPE IMAGES
+===================================== */
+
+.recipe-slider{
+
+    position:relative;
+
+    width:100%;
+
+    max-width:800px;
+
 }
+
+
+.recipe-images{
+
+    display:flex;
+
+    width:100%;
+
+    height:500px;
+
+    overflow-x:auto;
+
+    overflow-y:hidden;
+
+    scroll-snap-type:x mandatory;
+
+    scrollbar-width:none;
+
+    -ms-overflow-style:none;
+
+    border-radius:15px;
+
+    cursor:grab;
+
+}
+
+
+.recipe-images::-webkit-scrollbar{
+
+    display:none;
+
+}
+
+
+.recipe-images:active{
+
+    cursor:grabbing;
+
+}
+
+
+.recipe-images img{
+
+    flex:
+        0 0
+        100%;
+
+    width:100%;
+
+    min-width:100%;
+
+    max-width:none;
+
+    height:500px;
+
+    object-fit:cover;
+
+    border-radius:15px;
+
+    scroll-snap-align:start;
+
+    user-select:none;
+
+    -webkit-user-drag:none;
+
+}
+
+
+/* =====================================
+   IMAGE ARROWS
+===================================== */
+
+.slider-btn{
+
+    position:absolute;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    width:38px;
+
+    height:38px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,0.85);
+
+    color:#FF8A65;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    cursor:pointer;
+
+    z-index:10;
+
+    box-shadow:
+        0
+        2px
+        6px
+        rgba(0,0,0,0.15);
+
+    transition:0.1s;
+
+}
+
+
+.slider-btn:hover{
+
+    background:white;
+
+    transform:
+        translateY(-50%)
+        scale(1.05);
+
+}
+
+
+.slider-prev{
+
+    left:15px;
+
+}
+
+
+.slider-next{
+
+    right:15px;
+
+}
+
+
+/* =====================================
+   IMAGE DOTS
+===================================== */
+
+.image-dots{
+
+    position:absolute;
+
+    bottom:15px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    display:flex;
+
+    align-items:center;
+
+    gap:5px;
+
+    z-index:10;
+
+}
+
+
+.image-dot{
+
+    width:6px;
+
+    height:6px;
+
+    border-radius:50%;
+
+    background:
+        rgba(255,255,255,0.55);
+
+    transition:0.2s;
+
+}
+
+
+.image-dot.active{
+
+    background:white;
+
+    width:7px;
+
+    height:7px;
+
+}
+
 
 .time, #recipe-info{
-	font-size: 12px;
+	font-size: 14px;
 	
 	color: grey;
 	
 	margin: 2px 0;
 }
 
+/* =====================================
+   RECIPE TAGS
+===================================== */
 
+.recipe-tags{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    margin-top:16px;
+
+}
+
+.recipe-tag{
+
+    display:inline-block;
+
+    padding:6px 14px;
+
+    border:1px solid #FF8A65;
+
+    border-radius:18px;
+
+    background:white;
+
+    color:#FF7043;
+
+    font-size:20px;
+
+    font-weight:600;
+
+    line-height:1;
+
+}
+
+ul{
+    font-size:18px;
+}
+
+p{
+    font-size:18px;
+}
 
 /* Comment */
 

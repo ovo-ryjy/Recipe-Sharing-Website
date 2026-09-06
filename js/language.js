@@ -118,6 +118,10 @@ const translations = {
         permanent_delete_confirmation: "Are you sure you want to permanently delete your account?",
 
         logout: "Logout",
+
+        favorite_recipe:"Favorite Recipe",
+
+        liked_recipe:"Liked Recipe"
     },
 
 
@@ -238,6 +242,10 @@ const translations = {
         permanent_delete_confirmation: "您确定要永久删除您的账号吗？",
 
         logout: "登出",
+
+        favorite_recipe:"最爱的食谱",
+
+        liked_recipe:"喜欢的食谱"
     },
 
 
@@ -358,6 +366,10 @@ const translations = {
         permanent_delete_confirmation: "Adakah anda pasti mahu memadam akaun anda secara kekal?",
 
         logout: "Log Keluar",
+
+        favorite_recipe:"Resipi Kegemaran",
+
+        liked_recipe:"Resipi yang Disukai"
     }
 
 };

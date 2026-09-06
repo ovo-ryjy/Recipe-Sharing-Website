@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Recipe Sharing Website</title>
+    <title data-i18n="profile">Profile</title>
 
+    <link rel = "stylesheet" href = "../css/home.css">
+    <link rel = "stylesheet" href = "../css/recipe.css">
     <link rel="stylesheet" href="../css/profile.css">
 </head>
 
@@ -38,13 +40,13 @@
     <!-- Main Content -->
     <main>
 
-        <h2>Welcome to Recipe Sharing Website</h2>
-
-        <p>
-            Discover delicious recipes shared by our community.
-        </p>
+        <div class = "container" id = "recommand-container">
+		    <div id = "recommand-post-container"></div> <!--display the simple post--->
+	    </div>
 
     </main>
+
+    <script src = "../js/my.js"></script>
 
 </body>
 </html>

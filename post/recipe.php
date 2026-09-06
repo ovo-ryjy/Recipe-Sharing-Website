@@ -13,12 +13,17 @@
 	}else{
 		
 		//get recipe info
-		$sql = "SELECT recipes.recipe_name,recipes.step,recipes.created_at,recipes.updated_at,
-				users.username
-				FROM recipes 
-				JOIN users
-					ON recipes.user_id = users.user_id
-				WHERE recipes.recipe_id = '$id'";
+		$sql = "SELECT recipes.recipe_name,
+               recipes.category,
+               recipes.cooking_method,
+               recipes.step,
+               recipes.created_at,
+               recipes.updated_at,
+               users.username
+        FROM recipes 
+        JOIN users
+            ON recipes.user_id = users.user_id
+        WHERE recipes.recipe_id = '$id'";
 		
 		$result = mysqli_query($conn, $sql);
 		$recipe = mysqli_fetch_assoc($result);
@@ -80,25 +85,73 @@
 		
 		<br>
 		
-		<?php 
-			forEach($images as $image){
-				echo "<img src = '" . $image["image_path"] . "'>";
-			}
-		?>
-		<br><br>	
-		Ingredients: <br>
+		<div class="recipe-slider">
+
+			<div class="recipe-images">
+
+				<?php foreach($images as $image){ ?>
+					<img src="<?php echo htmlspecialchars($image['image_path']); ?>" 
+						alt="Recipe image">
+				<?php } ?>
+
+			</div>
+
+			<button class="slider-btn slider-prev" onclick="previousImage()">
+				&#10094;
+			</button>
+
+			<button class="slider-btn slider-next" onclick="nextImage()">
+				&#10095;
+			</button>
+
+			<div class="image-dots">
+				<?php foreach($images as $index => $image){ ?>
+					<span class="image-dot <?php echo $index === 0 ? 'active' : ''; ?>"></span>
+				<?php } ?>
+			</div>
+
+		</div>
+
+		<!-- Category & Cooking Method -->
+		<div class="recipe-tags">
+
+			<?php if(!empty($recipe['category'])){ ?>
+
+				<span class="recipe-tag">
+					<?php echo htmlspecialchars($recipe['category']); ?>
+				</span>
+
+			<?php } ?>
+
+
+			<?php if(!empty($recipe['cooking_method'])){ ?>
+
+				<span class="recipe-tag">
+					<?php echo htmlspecialchars($recipe['cooking_method']); ?>
+				</span>
+
+			<?php } ?>
+
+		</div>
+	
+		<h2>Ingredients: </h2>
 		<ul>
 			<?php forEach($ingredients as $ingredient){
 				echo "<li>" . $ingredient['ingredient_name'] . "  ---  " . $ingredient['amount'] . "</li>";
 			}?>
 		</ul>
 		
+		<br>
+		
+		<h2>Step:</h2>
 		<p>
-			Step:<br><br>
 			<?php echo nl2br($recipe['step']);?>
 		</p>
 		
 		<?php include('comment.php');?>
 	</div>
+
+	<script src="../js/recipe.js"></script>
+
 </body>
 </html>

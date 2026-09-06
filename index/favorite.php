@@ -9,10 +9,11 @@
 	<?php include('../includes/header.php');?>
 	
 	<div class = "container" id = "recommand-container">
-		<div class = "container" id = "recommand-post-container"></div> <!--display the simple post--->
+		<div id = "recommand-post-container"></div> <!--display the simple post--->
 	</div>
 
 	<script src = "../js/favorite.js"></script>
-
+	<script src="../js/language.js"></script>
+	
 </body>
 </html>
