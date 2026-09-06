@@ -121,7 +121,9 @@ const translations = {
 
         favorite_recipe:"Favorite Recipe",
 
-        liked_recipe:"Liked Recipe"
+        liked_recipe:"Liked Recipe",
+
+        search_result:"Search Result"
     },
 
 
@@ -245,7 +247,9 @@ const translations = {
 
         favorite_recipe:"最爱的食谱",
 
-        liked_recipe:"喜欢的食谱"
+        liked_recipe:"喜欢的食谱",
+
+        search_result:"搜索结果"
     },
 
 
@@ -369,7 +373,9 @@ const translations = {
 
         favorite_recipe:"Resipi Kegemaran",
 
-        liked_recipe:"Resipi yang Disukai"
+        liked_recipe:"Resipi yang Disukai",
+
+        search_result:"Hasil Carian"
     }
 
 };

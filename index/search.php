@@ -9,15 +9,19 @@
     <body>
         <?php include('../includes/header.php');?>
 
-        <form action="../php/search.php" method="GET">
+        <form action="../index/getSearch.php" method="GET">
 
         <div class="search-container">
             <!-- $query use name -->
-            <input type="text" id="searchBox" name="ingredient" placeholder="Searching recipe/ingredient..."
+            <input type="text" id="searchBox" name="ingredient" 
+                placeholder="Searching recipe/ingredient..."
                 data-i18n-placeholder="search_placeholder">
 
             <button type="submit" id="searchButton"
-                data-i18n="search">Search</button>
+                data-i18n="search"
+                >
+                Search
+            </button>
 
             <input type="hidden" name="category">
             <input type="hidden" name="cookingMethod">

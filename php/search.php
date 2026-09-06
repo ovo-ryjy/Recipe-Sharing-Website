@@ -1,35 +1,70 @@
 <?php
 
-//Process account creation only when the form is submitted. 
+session_start();
 
-// Connect to the recipe_db database server. 
-$conn = mysqli_connect('localhost','root','','recipe_db',3308); 
-
-//Stop execution if the database connection fails. 
-if (!$conn){ 
-    die('Connection failed: '.mysqli_connect_error()); 
+// Check login
+if(isset($_SESSION['user_id'])){
+    $user_id = $_SESSION['user_id'];
+}else{
+    echo "Please login first.";
+    exit();
 }
+
+// Connect database
+$conn = mysqli_connect(
+    'localhost',
+    'root',
+    '',
+    'recipe_db',
+    3308
+);
+
+if(!$conn){
+    die('Connection failed: ' . mysqli_connect_error());
+}
+
 
 // Get values from GET
 $ingredient = $_GET['ingredient'] ?? '';
 $category = $_GET['category'] ?? '';
 $cookingMethod = $_GET['cookingMethod'] ?? '';
 
+
 // Start SQL
-/*
-WHERE 1=1 不是在真的筛选东西。
-
-因为：1=1 永远是 TRUE。
-
-所以：SELECT * FROM recipes WHERE 1=1
-基本等于：SELECT * FROM recipes
-
-它的主要用途是方便我们后面不断添加：
-$sql .= " AND category = '$category'";
-*/
 $sql = "
-    SELECT DISTINCT recipes.*
+    SELECT DISTINCT
+        recipes.recipe_id,
+        recipes.recipe_name,
+        recipes.category,
+        recipes.cooking_method,
+        users.username,
+
+        (
+            SELECT recipe_images.image_path
+            FROM recipe_images
+            WHERE recipe_images.recipe_id = recipes.recipe_id
+            ORDER BY recipe_images.image_id ASC
+            LIMIT 1
+        ) AS image_path,
+
+        EXISTS (
+            SELECT *
+            FROM likes
+            WHERE likes.user_id = '$user_id'
+            AND likes.recipe_id = recipes.recipe_id
+        ) AS user_liked,
+
+        EXISTS (
+            SELECT *
+            FROM star
+            WHERE star.user_id = '$user_id'
+            AND star.recipe_id = recipes.recipe_id
+        ) AS user_favorited
+
     FROM recipes
+
+    JOIN users
+        ON recipes.user_id = users.user_id
 
     LEFT JOIN recipe_ingredients
         ON recipes.recipe_id = recipe_ingredients.recipe_id
@@ -40,8 +75,9 @@ $sql = "
     WHERE 1=1
 ";
 
+
 // Search ingredient
-if ($ingredient != '') {
+if($ingredient != ''){
 
     $ingredient = mysqli_real_escape_string(
         $conn,
@@ -54,9 +90,10 @@ if ($ingredient != '') {
     )";
 }
 
+
 // Search category
-if ($category != '') {
-    
+if($category != ''){
+
     $category = mysqli_real_escape_string(
         $conn,
         $category
@@ -65,9 +102,10 @@ if ($category != '') {
     $sql .= " AND recipes.category = '$category'";
 }
 
+
 // Search cooking method
-if ($cookingMethod != '') {
-    
+if($cookingMethod != ''){
+
     $cookingMethod = mysqli_real_escape_string(
         $conn,
         $cookingMethod
@@ -76,58 +114,54 @@ if ($cookingMethod != '') {
     $sql .= " AND recipes.cooking_method = '$cookingMethod'";
 }
 
+
 // Execute query
-$search = mysqli_query($conn, $sql);
+$result = mysqli_query($conn, $sql);
+	
+	if(!$result){
+		die(mysqli_error($conn));
+	}
+	
+	if(mysqli_num_rows($result) == 0){
+		
+		echo '<p>No recipes found.</p>';
+		
+	}else{
+		
+		while($row = mysqli_fetch_assoc($result)){
+			
+			// Check Like
+			if($row['user_liked'] == 1){
+				$likeIcon = "♥";
+			}else{
+				$likeIcon = "♡";
+			}
+			
+			// Check Favorite
+			if($row['user_favorited'] == 1){
+				$favoriteIcon = "★";
+			}else{
+				$favoriteIcon = "☆";
+			}
+			
+			$location = "../post/recipe.php?id=" . $row['recipe_id'];
+			
+			echo '<article class="recommand-post" onclick="window.location.href=\'' . $location . '\'">';
+			
+			echo '<img src="' . $row['image_path'] . '">';
+			
+			echo '<h3>' . $row['recipe_name'] . '</h3>';
+			
+			echo '<p>' . $row['username'] . '</p>';
+			
+			echo '<button class="recommand-post-btn like-btn" data-recipe-id="' . $row['recipe_id'] . '">' . $likeIcon . '</button>';
+			
+			echo '<button class="recommand-post-btn favorite-btn" data-recipe-id="' . $row['recipe_id'] . '">' . $favoriteIcon . '</button>';
+			
+			echo '</article>';
+		}
+	}
 
-if (!$search) {
-    die("Query failed: " . mysqli_error($conn));
-}
-
+	mysqli_free_result($result);
+	mysqli_close($conn);
 ?>
-
-<!DOCTYPE html>
-
-<html>
-
-<head>
-    <title>Search Results</title>
-</head>
-
-<body>
-
-<h1>Search Results</h1>
-
-<?php
-
-if (mysqli_num_rows($search) > 0) {
-
-    while ($row = mysqli_fetch_assoc($search)) {
-
-        echo "<h2>" . htmlspecialchars($row['recipe_name']) . "</h2>";
-
-        echo "<p>Category: "
-            . htmlspecialchars($row['category'])
-            . "</p>";
-
-        echo "<p>Cooking Method: "
-            . htmlspecialchars($row['cooking_method'])
-            . "</p>";
-
-        echo "<hr>";
-    }
-
-} else {
-
-    echo "<p>No recipes found.</p>";
-
-}
-
-// Free result set and close connection
-mysqli_free_result ($search);
-mysqli_close ($conn);
-
-?>
-
-</body>
-
-</html>

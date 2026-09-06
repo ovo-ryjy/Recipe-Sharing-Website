@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1:3306
--- Generation Time: Sep 04, 2026 at 02:43 PM
--- Server version: 9.1.0
--- PHP Version: 8.3.14
+-- 主机： 127.0.0.1:3308
+-- 生成日期： 2026-09-06 08:31:40
+-- 服务器版本： 8.4.7
+-- PHP 版本： 8.3.28
 
 DROP DATABASE IF EXISTS recipe_db;
 CREATE DATABASE recipe_db CHARACTER SET utf8 COLLATE utf8_general_ci;
@@ -22,13 +22,13 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `recipe_db`
+-- 数据库： `recipe_db`
 --
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `comments`
+-- 表的结构 `comments`
 --
 
 DROP TABLE IF EXISTS `comments`;
@@ -41,12 +41,19 @@ CREATE TABLE IF NOT EXISTS `comments` (
   PRIMARY KEY (`comment_id`),
   KEY `recipe_id` (`recipe_id`),
   KEY `user_id` (`user_id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3;
+
+--
+-- 转存表中的数据 `comments`
+--
+
+INSERT INTO `comments` (`comment_id`, `recipe_id`, `user_id`, `comment_text`, `created_at`) VALUES
+(1, 2, 7, 'good', '2026-09-06 01:39:30');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `contact_messages`
+-- 表的结构 `contact_messages`
 --
 
 DROP TABLE IF EXISTS `contact_messages`;
@@ -62,7 +69,7 @@ CREATE TABLE IF NOT EXISTS `contact_messages` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `ingredients`
+-- 表的结构 `ingredients`
 --
 
 DROP TABLE IF EXISTS `ingredients`;
@@ -74,7 +81,7 @@ CREATE TABLE IF NOT EXISTS `ingredients` (
 ) ENGINE=MyISAM AUTO_INCREMENT=208 DEFAULT CHARSET=utf8mb3;
 
 --
--- Dumping data for table `ingredients`
+-- 转存表中的数据 `ingredients`
 --
 
 INSERT INTO `ingredients` (`ingredient_id`, `ingredient_name`) VALUES
@@ -288,7 +295,7 @@ INSERT INTO `ingredients` (`ingredient_id`, `ingredient_name`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `likes`
+-- 表的结构 `likes`
 --
 
 DROP TABLE IF EXISTS `likes`;
@@ -300,10 +307,23 @@ CREATE TABLE IF NOT EXISTS `likes` (
   KEY `recipe_id` (`recipe_id`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3;
 
+--
+-- 转存表中的数据 `likes`
+--
+
+INSERT INTO `likes` (`user_id`, `recipe_id`, `liked_at`) VALUES
+(7, 2, '2026-09-06 01:40:25'),
+(7, 33, '2026-09-06 02:24:00'),
+(7, 7, '2026-09-06 01:40:29'),
+(7, 9, '2026-09-06 01:40:31'),
+(7, 5, '2026-09-06 09:13:12'),
+(7, 4, '2026-09-06 09:13:14'),
+(7, 11, '2026-09-06 09:29:59');
+
 -- --------------------------------------------------------
 
 --
--- Table structure for table `recipes`
+-- 表的结构 `recipes`
 --
 
 DROP TABLE IF EXISTS `recipes`;
@@ -318,10 +338,10 @@ CREATE TABLE IF NOT EXISTS `recipes` (
   `user_id` int NOT NULL,
   PRIMARY KEY (`recipe_id`),
   KEY `user_id` (`user_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=33 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=34 DEFAULT CHARSET=utf8mb3;
 
 --
--- Dumping data for table `recipes`
+-- 转存表中的数据 `recipes`
 --
 
 INSERT INTO `recipes` (`recipe_id`, `recipe_name`, `category`, `cooking_method`, `step`, `created_at`, `updated_at`, `user_id`) VALUES
@@ -354,12 +374,13 @@ INSERT INTO `recipes` (`recipe_id`, `recipe_name`, `category`, `cooking_method`,
 (28, 'Sizzling Ginger Steamed Fish', 'Meat', 'Steam', '1. Preheat oven to 200°C/400°F (180°C fan).\r\n2. Prepare parcel – Place a 2 x 25cm / 10\" piece of foil on a work surface. Top with a piece of parchment/baking paper slightly smaller. Place fish on paper.\r\n3. Season fish & wrap – Sprinkle each side of the fish with a SMALL pinch of salt and pepper. Drizzle the top of each fish with 1/2 tsp sake. Form a parcel – make a parcel with the paper first, then the foil. (See video or step photos).\r\n4. Bake – Place parcels on a tray. Bake for 12 minutes or until the internal temperature is 55°C/130°F (I pierce thermometer through foil) or the fish flesh flakes (open to check). Thin fish cooks fast when enclosed!\r\n5. Rest 3 min – Put each parcel on a plate and unwrap, folding down the sides to create a “boat” that will catch the sauce that you can squidge the fish in. Rest for 3 minutes – heat the oil while it rests.\r\n6. Heat oil until hot in a tiny saucepan or small pan over medium heat.\r\n7. Sizzle! Top the fish with green onion, ginger and chili. 8. Drizzle with soy and sesame oil. Pour oil all over the green onion and ginger – it will sizzle dramatically!\r\n8. Serve immediately. Eat fish out of foil, squidging the flaky pieces well in the sauce before eating. See post for what I served it with!', '2026-09-04 02:45:13', '2026-09-04 02:45:13', 6),
 (29, 'Boiled eggs', '', 'Boil', '1. Water level 3cm/1\" – Fill the saucepan with enough water so it will cover the eggs by 3cm / 1\" or more.\r\n2. Boil first then add eggs – Bring to a rapid boil over high heat. Using a slotted spoon, gently lower fridge-cold eggs into the water.\r\n3. Lower heat – Reduce the heat slightly to medium high – water should still be bubbling but not so much the eggs are being bashed around so roughly they crack. (Note 3)\r\n4. Start the timer once all the eggs are in.\r\n– Dippy solders: 3 minutes (can\'t peel)\r\n– Runny yolks: 6 minutes\r\n– Soft boiled: 8 minutes\r\n– Hard boiled: 10 minutes\r\n5. Cool 10 minutes – Remove eggs using a slotted spoon into a large bowl or sink filled with plenty of cold tap water to cool the eggs. (Ice – Note 4) Cool 10 minutes.\r\n6. Peel from base in water – Crack the base of the shell by tapping it on the counter, then peel under water from the base (it\'s easier).\r\n7. Storing – Hard boiled eggs can be stored in the fridge for up to 7 days (peeled or unpeeled). Freezing not recommended (whites go weird).', '2026-09-04 02:49:25', '2026-09-04 02:49:25', 6),
 (30, 'Siu Mai', 'Meat', 'Steam', 'Filling:\r\n1. Place pork, salt, soy sauce, rice wine, sugar with the pork meat/mince in a large mixing bowl. Mix vigorously with a spoon or use your hands until it becomes pasty (initially it will be crumbly) – about 30 seconds.\r\n2. Add mushrooms, prawns and green onions, mix until just dispersed (don’t crush the prawn meat).\r\n\r\nMaking Siu Mai :\r\n1. Form an “O” with your forefinger and thumb.\r\n2. Place a wonton wrapper over the “O”. Push in 1 heaped teaspoon of Filling and push down into the “O” hole.\r\n3. Use a butter knife to smear more Filling into until level with edge of wonton.\r\n4. Place on work surface and push down to flatten base and use fingers to shape into a round.\r\n\r\nSteaming Dumplings:\r\n1. Line a 30cm/12\" bamboo steamer (or stove steamer) with baking paper with holes in it (Note 9)\r\n2. Fill a wok big enough to hold steamer with about 2 cups of water (Note 10). Bring to rapid simmer over medium high heat.\r\n3. Place Siu Mai in steamer (20 – 25 fits). Place lid on, place on wok over simmering water.\r\n4. Steam 8 minutes, or until internal temperature of dumplings is 75°C/165°F. (If yours are bigger due to larger wonton wrappers are bigger, they will take longer).\r\n5. Remove steamer from wok. Remove lid and place a tiny bit of roe in the middle of each dumpling.\r\n6. Serve immediate with dipping sauce!\r\n\r\nSiu Mai Dipping Sauce:\r\n1. Provide soy sauce, Chinese black vinegar or normal white vinegar, Chinese chilli paste (or Sriracha or other chilli). Let people mix their own to their taste (I do: 3 parts soy, 1 part vinegar, as much chilli as I think I can handle).', '2026-09-04 02:53:21', '2026-09-04 02:53:21', 6),
-(31, 'Chocolate Covered Strawberries', 'Dessert', '', '1. Line a tray with baking paper (parchment paper).\r\n2. Place chocolate in a microwave proof bowl.\r\n3. Microwave on high in 30 second bursts, stirring in between, until smooth (see video).\r\n4. Pick up a strawberry by its stem, or gather up the leaves around the stem to get a grip hold on the strawberry.\r\n5. Dip into the chocolate, rolling to coat most of it (see video), the place onto the tray.\r\n6. Repeat with remaining strawberries.\r\n7. If using coconut / nuts or other coating, dip into the coating then lay on tray.\r\n8. Refrigerate for 30 minutes or until chocolate is firm.\r\n9. Best served within 12 hours of making.', '2026-09-04 02:55:56', '2026-09-04 02:55:56', 6);
+(31, 'Chocolate Covered Strawberries', 'Dessert', '', '1. Line a tray with baking paper (parchment paper).\r\n2. Place chocolate in a microwave proof bowl.\r\n3. Microwave on high in 30 second bursts, stirring in between, until smooth (see video).\r\n4. Pick up a strawberry by its stem, or gather up the leaves around the stem to get a grip hold on the strawberry.\r\n5. Dip into the chocolate, rolling to coat most of it (see video), the place onto the tray.\r\n6. Repeat with remaining strawberries.\r\n7. If using coconut / nuts or other coating, dip into the coating then lay on tray.\r\n8. Refrigerate for 30 minutes or until chocolate is firm.\r\n9. Best served within 12 hours of making.', '2026-09-04 02:55:56', '2026-09-04 02:55:56', 6),
+(33, 'Chocolate Mousse', 'Dessert', '', 'Instructions\r\nFor reliable results, work at a steady pace so your whipped egg whites and cream do not get too warm!\r\nSeparate eggs and yolks while eggs are cold. Place whites in a large bowl and yolks in a small bowl. Leave whites while you prepare other ingredients. (Note 4)\r\nWhisk yolks until uniform.\r\nMelt chocolate and butter – Place chocolate in a microwave-proof bowl with the butter. Melt in the microwave in 20 second bursts, stirring in between, until smooth. (Stir in optional flavourings at this point, but read Note 6 first). Set aside to cool slightly while you proceed with other steps – we want it at room temperature but still pourable.\r\nWhip cream – Beat cream until stiff peaks form, being careful not to over-whip (see video).\r\nWhip whites – Clean the whisks. Add sugar into the egg whites bowl. Beat until firm peaks form. GOAL – flopping \"elf hat\"! (see video and Note 5 for what this means).\r\nFold together all ingredients:\r\nYolks and cream – Fold egg yolks into cream using a rubber spatula – 8 folds max. Some streaks is fine.\r\nCheck chocolate temperature – The chocolate should be cooled to room temperature but still runny (minimum 35°C / 95°F; ideal 40°C / 104°F). If too cool or thick, microwave in burst of 5 seconds at a time until runny.\r\nChocolate into cream – Pour chocolate into cream yolk mixture. Fold through – 8 folds max. Some streaks here are ok.\r\nFold in egg whites – Add 1/4 of beaten egg whites into chocolate mixture. Fold through until incorporated – \"smear\" the spatular across surface to blend white lumps in – aim for 10 folds. \r\nPour chocolate mixture into egg whites. Fold through until incorporated and no more white lumps remain – aim for 12 folds max, but ensure there are no obvious egg white patches.\r\nChill in fridge – Divide mixture between 4 small glasses or pots. Refrigerate for at least 6 hours, preferably overnight.\r\nTo serve, garnish with cream and chocolate shavings. Raspberries and a tiny sprig of mint for colour would also be lovely!\r\nRecipe Notes:\r\nRaw eggs note – required to make real chocolate mousse, the classic French way. It is not possible to achieve the same result without using eggs, despite what other recipes promise – and I’ve tried many. It will either be denser, lack the luscious mouthfeel, be like eating whipped cream which leaves a film of fat in your mouth, have a jelly-like texture, or is more like panna cotta. Read in post for more information. Note: raw eggs not advisable for pregnant women or babies to consume.\r\n1. Chocolate – Use 70% cocoa or bittersweet for best flavour, colour and texture. I use Lindt 70% (preferred), or Nestle Plaistow / Cadbury for everyday baking.\r\nUse cooking chocolate (baking aisle), not eating chocolate (candy aisle). It melts smoother and thinner, giving a silky mousse. Eating chocolate can seize and turn lumpy – except Lindt 70% (an eating chocolate), which works because it’s tempered chocolate.\r\nMilk or dark chocolate (semi-sweet chocolate) can also be used, but the mousse will be lighter in colour, less chocolatey and softer set.\r\n2. Cream: You must use full-fat cream that can be whipped – pure cream (35% fat), thickened cream (35% fat) or heavy cream (35 – 40% fat). Do not use pouring cream or dolloping cream that cannot be whipped – the label should state if the cream cannot be whipped. Low fat also won’t work here, the mousse won’t set properly.\r\n3. Chocolate Shavings: Use a small knife and scrape at a low angle on the flat side of a block of chocolate.\r\n4. Eggs tip: It’s easier to separate whites from yolks when eggs are cold, but whites at room temp fluff up better when closer to room temp. So separate the eggs when fridge cold then set aside while you prep the other ingredients to let the whites come to room temp a bit.\r\n5. Firmly whipped egg whites: Egg whites can be beaten to: soft peaks, firm and stiff peaks. We want the middle one – firm peaks. This is when you have a “elf hat” floppage at the top of the peak (see video). If it stands straight upright without the little hook then it’s stiff, not firm (still works fine but it won’t hold up as well after a few days in the fridge). If you do not get any type of peaks at all, then keep beating!\r\n6. Flavourings: Add liquor or other flavourings to the melted chocolate, making sure they’re at room temperature to avoid seizing. Stir in, cool as per recipe, and adjust to taste – but keep it to about 1 tbsp max or it may affect how the mousse sets.\r\nPro tip: Don’t add flavourings to plain melted chocolate – always mix it with something (like butter) first to prevent it turning grainy.\r\nStorage: Best within 2 days but keeps for a week in the fridge with only a slight reduction in aeration.\r\nNutrition per serving. Makes 4 x 1/2 cup (125ml) servings. It is quite rich!', '2026-09-06 01:46:04', '2026-09-06 01:46:04', 7);
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `recipe_images`
+-- 表的结构 `recipe_images`
 --
 
 DROP TABLE IF EXISTS `recipe_images`;
@@ -369,10 +390,10 @@ CREATE TABLE IF NOT EXISTS `recipe_images` (
   `image_path` varchar(255) NOT NULL,
   PRIMARY KEY (`image_id`),
   KEY `recipe_id` (`recipe_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=32 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=34 DEFAULT CHARSET=utf8mb3;
 
 --
--- Dumping data for table `recipe_images`
+-- 转存表中的数据 `recipe_images`
 --
 
 INSERT INTO `recipe_images` (`image_id`, `recipe_id`, `image_path`) VALUES
@@ -405,12 +426,14 @@ INSERT INTO `recipe_images` (`image_id`, `recipe_id`, `image_path`) VALUES
 (28, 28, '../images/sizzling_ginger_steamed_fish.png'),
 (29, 29, '../images/boiled_eggs.png'),
 (30, 30, '../images/siu_mai.png'),
-(31, 31, '../images/chocolate_covered_strawberries.png');
+(31, 31, '../images/chocolate_covered_strawberries.png'),
+(32, 33, '../images/recipe_6a9c555ce37003.42622215.webp'),
+(33, 33, '../images/recipe_6a9c555ce3eb73.75488653.webp');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `recipe_ingredients`
+-- 表的结构 `recipe_ingredients`
 --
 
 DROP TABLE IF EXISTS `recipe_ingredients`;
@@ -423,7 +446,7 @@ CREATE TABLE IF NOT EXISTS `recipe_ingredients` (
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3;
 
 --
--- Dumping data for table `recipe_ingredients`
+-- 转存表中的数据 `recipe_ingredients`
 --
 
 INSERT INTO `recipe_ingredients` (`recipe_id`, `ingredient_id`, `amount`) VALUES
@@ -761,7 +784,7 @@ INSERT INTO `recipe_ingredients` (`recipe_id`, `ingredient_id`, `amount`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `star`
+-- 表的结构 `star`
 --
 
 DROP TABLE IF EXISTS `star`;
@@ -773,10 +796,26 @@ CREATE TABLE IF NOT EXISTS `star` (
   KEY `recipe_id` (`recipe_id`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3;
 
+--
+-- 转存表中的数据 `star`
+--
+
+INSERT INTO `star` (`user_id`, `recipe_id`, `star_at`) VALUES
+(7, 2, '2026-09-06 01:40:25'),
+(7, 5, '2026-09-06 14:56:06'),
+(7, 4, '2026-09-06 01:40:43'),
+(7, 9, '2026-09-06 01:41:01'),
+(7, 33, '2026-09-06 02:29:30'),
+(7, 10, '2026-09-06 09:13:15'),
+(7, 11, '2026-09-06 09:13:17'),
+(7, 12, '2026-09-06 15:51:39'),
+(7, 8, '2026-09-06 16:21:57'),
+(7, 16, '2026-09-06 16:21:58');
+
 -- --------------------------------------------------------
 
 --
--- Table structure for table `users`
+-- 表的结构 `users`
 --
 
 DROP TABLE IF EXISTS `users`;
@@ -788,10 +827,10 @@ CREATE TABLE IF NOT EXISTS `users` (
   `profile_image` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`user_id`),
   UNIQUE KEY `email` (`email`)
-) ENGINE=MyISAM AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb3;
 
 --
--- Dumping data for table `users`
+-- 转存表中的数据 `users`
 --
 
 INSERT INTO `users` (`user_id`, `username`, `email`, `password`, `profile_image`) VALUES
@@ -800,7 +839,8 @@ INSERT INTO `users` (`user_id`, `username`, `email`, `password`, `profile_image`
 (3, 'Rachael', 'doublee.no@1utar.my', 'c140e731f162528cedcd1689b05355ee', NULL),
 (4, 'Boo', 'booboo151123@gmail.com', '00d8ae16f31f875365e5836e9158b88a', NULL),
 (5, 'Sam', 'samyuxiang28@gmail.com', '71c27fd565cecd00b9c5bd762e4ed555', NULL),
-(6, 'Xinhui', 'flytoera@gmail.com', '6d3a0c7b0702db11ae5d2433e2888fb5', NULL);
+(6, 'Xinhui', 'flytoera@gmail.com', '6d3a0c7b0702db11ae5d2433e2888fb5', NULL),
+(7, '2500959', '2500959@1utar.my', '1103fb62d4197f8f246ee1b22461ab19', NULL);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
