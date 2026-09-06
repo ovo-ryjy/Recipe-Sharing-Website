@@ -26,7 +26,10 @@ function loadPost(){
 					likeAjax.send();
 					likeAjax.onreadystatechange = function(){
 						if(likeAjax.readyState == 4 && likeAjax.status == 200){
-							if(likeAjax.responseText == "liked"){
+							if(likeAjax.responseText == "error"){
+								alert('You have to login account to use this function. ');
+								window.location.href = '../php/login.php';
+							}else if(likeAjax.responseText == "liked"){
 								button.textContent = "♥";
 							}else if(likeAjax.responseText == "unliked"){
 								button.textContent = "♡";
@@ -50,7 +53,10 @@ function loadPost(){
 					favoriteAjax.send();
 					favoriteAjax.onreadystatechange = function(){
 						if(favoriteAjax.readyState == 4 && favoriteAjax.status == 200){
-							if(favoriteAjax.responseText == "stared"){
+							if(favoriteAjax.responseText == "error"){
+								alert('You have to login account to use this function. ');
+								window.location.href = '../php/login.php';
+							}else if(favoriteAjax.responseText == "stared"){
 								button.textContent = "★";
 							}else if(favoriteAjax.responseText == "unstared"){
 								button.textContent = "☆";

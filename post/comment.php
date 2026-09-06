@@ -1,15 +1,18 @@
 <?php
 	if($_SERVER['REQUEST_METHOD'] == 'POST'){
 		$comment_text = $_POST['comment_text'];
-		
-		if(isset($_SESSION['user_id'])){
-			$user_id = $_SESSION['user_id'];
-		}else{
-			$user_id = "";
-		}
-		
+		$user_id = $_SESSION['user_id'];
 		$id = $_GET['id'];
 		if(trim($comment_text) !== ""){
+			
+			// Stop if user is not logged in
+			if($user_id == ""){
+				echo "<script>
+							alert('You have to login account to use this function. ');
+							window.location.href = '../php/login.php';
+						</script>";
+				exit();
+			}
 			
 			$dbHost = 'localhost';
 			$dbUser = 'root';
@@ -17,14 +20,14 @@
 			$dbName = 'recipe_db';
 			$port = 3308;
 			$conn = mysqli_connect($dbHost, $dbUser, $dbPass, $dbName, $port);
-					
+				
 			if(!$conn){
 				die('Could not connect to database: ' . mysqli_connect_error());
 			}else{
 				$sql = "INSERT INTO comments (recipe_id, user_id, comment_text) VALUES ('$id', '$user_id', '$comment_text')";
 				$result = mysqli_query($conn, $sql);
 			}
-				
+			
 			mysqli_close($conn);
 		}
 	}

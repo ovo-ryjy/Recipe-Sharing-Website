@@ -9,6 +9,12 @@
 		$user_id = "";
 	}
 	
+	// Stop if user is not logged in
+	if($user_id == ""){
+		echo "error";
+		exit();
+	}
+	
 	$dbHost = 'localhost';
 	$dbUser = 'root';
 	$dbPass = '';
