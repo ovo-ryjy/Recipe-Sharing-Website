@@ -3,14 +3,13 @@
 -- https://www.phpmyadmin.net/
 --
 -- 主机： 127.0.0.1:3308
--- 生成日期： 2026-09-06 08:31:40
+-- 生成日期： 2026-09-06 15:52:09
 -- 服务器版本： 8.4.7
 -- PHP 版本： 8.3.28
 
 DROP DATABASE IF EXISTS recipe_db;
 CREATE DATABASE recipe_db CHARACTER SET utf8 COLLATE utf8_general_ci;
 USE recipe_db;
-
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
@@ -64,7 +63,14 @@ CREATE TABLE IF NOT EXISTS `contact_messages` (
   `message` text NOT NULL,
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`message_id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3;
+
+--
+-- 转存表中的数据 `contact_messages`
+--
+
+INSERT INTO `contact_messages` (`message_id`, `name`, `email`, `message`, `created_at`) VALUES
+(1, '2500959', '2500959@1utar.my', 'test', '2026-09-06 15:17:25');
 
 -- --------------------------------------------------------
 
@@ -78,7 +84,7 @@ CREATE TABLE IF NOT EXISTS `ingredients` (
   `ingredient_name` varchar(100) NOT NULL,
   PRIMARY KEY (`ingredient_id`),
   UNIQUE KEY `ingredient_name` (`ingredient_name`)
-) ENGINE=MyISAM AUTO_INCREMENT=208 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=211 DEFAULT CHARSET=utf8mb3;
 
 --
 -- 转存表中的数据 `ingredients`
@@ -290,7 +296,10 @@ INSERT INTO `ingredients` (`ingredient_id`, `ingredient_name`) VALUES
 (204, 'Chocolate chips'),
 (205, 'Desiccated coconut'),
 (206, 'Crushed nuts'),
-(207, 'Sprinkles');
+(207, 'Sprinkles'),
+(208, 'all purpose flour'),
+(209, 'cocoa powder'),
+(210, 'baking powde');
 
 -- --------------------------------------------------------
 
@@ -338,7 +347,7 @@ CREATE TABLE IF NOT EXISTS `recipes` (
   `user_id` int NOT NULL,
   PRIMARY KEY (`recipe_id`),
   KEY `user_id` (`user_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=34 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=35 DEFAULT CHARSET=utf8mb3;
 
 --
 -- 转存表中的数据 `recipes`
@@ -376,6 +385,8 @@ INSERT INTO `recipes` (`recipe_id`, `recipe_name`, `category`, `cooking_method`,
 (30, 'Siu Mai', 'Meat', 'Steam', 'Filling:\r\n1. Place pork, salt, soy sauce, rice wine, sugar with the pork meat/mince in a large mixing bowl. Mix vigorously with a spoon or use your hands until it becomes pasty (initially it will be crumbly) – about 30 seconds.\r\n2. Add mushrooms, prawns and green onions, mix until just dispersed (don’t crush the prawn meat).\r\n\r\nMaking Siu Mai :\r\n1. Form an “O” with your forefinger and thumb.\r\n2. Place a wonton wrapper over the “O”. Push in 1 heaped teaspoon of Filling and push down into the “O” hole.\r\n3. Use a butter knife to smear more Filling into until level with edge of wonton.\r\n4. Place on work surface and push down to flatten base and use fingers to shape into a round.\r\n\r\nSteaming Dumplings:\r\n1. Line a 30cm/12\" bamboo steamer (or stove steamer) with baking paper with holes in it (Note 9)\r\n2. Fill a wok big enough to hold steamer with about 2 cups of water (Note 10). Bring to rapid simmer over medium high heat.\r\n3. Place Siu Mai in steamer (20 – 25 fits). Place lid on, place on wok over simmering water.\r\n4. Steam 8 minutes, or until internal temperature of dumplings is 75°C/165°F. (If yours are bigger due to larger wonton wrappers are bigger, they will take longer).\r\n5. Remove steamer from wok. Remove lid and place a tiny bit of roe in the middle of each dumpling.\r\n6. Serve immediate with dipping sauce!\r\n\r\nSiu Mai Dipping Sauce:\r\n1. Provide soy sauce, Chinese black vinegar or normal white vinegar, Chinese chilli paste (or Sriracha or other chilli). Let people mix their own to their taste (I do: 3 parts soy, 1 part vinegar, as much chilli as I think I can handle).', '2026-09-04 02:53:21', '2026-09-04 02:53:21', 6),
 (31, 'Chocolate Covered Strawberries', 'Dessert', '', '1. Line a tray with baking paper (parchment paper).\r\n2. Place chocolate in a microwave proof bowl.\r\n3. Microwave on high in 30 second bursts, stirring in between, until smooth (see video).\r\n4. Pick up a strawberry by its stem, or gather up the leaves around the stem to get a grip hold on the strawberry.\r\n5. Dip into the chocolate, rolling to coat most of it (see video), the place onto the tray.\r\n6. Repeat with remaining strawberries.\r\n7. If using coconut / nuts or other coating, dip into the coating then lay on tray.\r\n8. Refrigerate for 30 minutes or until chocolate is firm.\r\n9. Best served within 12 hours of making.', '2026-09-04 02:55:56', '2026-09-04 02:55:56', 6),
 (33, 'Chocolate Mousse', 'Dessert', '', 'Instructions\r\nFor reliable results, work at a steady pace so your whipped egg whites and cream do not get too warm!\r\nSeparate eggs and yolks while eggs are cold. Place whites in a large bowl and yolks in a small bowl. Leave whites while you prepare other ingredients. (Note 4)\r\nWhisk yolks until uniform.\r\nMelt chocolate and butter – Place chocolate in a microwave-proof bowl with the butter. Melt in the microwave in 20 second bursts, stirring in between, until smooth. (Stir in optional flavourings at this point, but read Note 6 first). Set aside to cool slightly while you proceed with other steps – we want it at room temperature but still pourable.\r\nWhip cream – Beat cream until stiff peaks form, being careful not to over-whip (see video).\r\nWhip whites – Clean the whisks. Add sugar into the egg whites bowl. Beat until firm peaks form. GOAL – flopping \"elf hat\"! (see video and Note 5 for what this means).\r\nFold together all ingredients:\r\nYolks and cream – Fold egg yolks into cream using a rubber spatula – 8 folds max. Some streaks is fine.\r\nCheck chocolate temperature – The chocolate should be cooled to room temperature but still runny (minimum 35°C / 95°F; ideal 40°C / 104°F). If too cool or thick, microwave in burst of 5 seconds at a time until runny.\r\nChocolate into cream – Pour chocolate into cream yolk mixture. Fold through – 8 folds max. Some streaks here are ok.\r\nFold in egg whites – Add 1/4 of beaten egg whites into chocolate mixture. Fold through until incorporated – \"smear\" the spatular across surface to blend white lumps in – aim for 10 folds. \r\nPour chocolate mixture into egg whites. Fold through until incorporated and no more white lumps remain – aim for 12 folds max, but ensure there are no obvious egg white patches.\r\nChill in fridge – Divide mixture between 4 small glasses or pots. Refrigerate for at least 6 hours, preferably overnight.\r\nTo serve, garnish with cream and chocolate shavings. Raspberries and a tiny sprig of mint for colour would also be lovely!\r\nRecipe Notes:\r\nRaw eggs note – required to make real chocolate mousse, the classic French way. It is not possible to achieve the same result without using eggs, despite what other recipes promise – and I’ve tried many. It will either be denser, lack the luscious mouthfeel, be like eating whipped cream which leaves a film of fat in your mouth, have a jelly-like texture, or is more like panna cotta. Read in post for more information. Note: raw eggs not advisable for pregnant women or babies to consume.\r\n1. Chocolate – Use 70% cocoa or bittersweet for best flavour, colour and texture. I use Lindt 70% (preferred), or Nestle Plaistow / Cadbury for everyday baking.\r\nUse cooking chocolate (baking aisle), not eating chocolate (candy aisle). It melts smoother and thinner, giving a silky mousse. Eating chocolate can seize and turn lumpy – except Lindt 70% (an eating chocolate), which works because it’s tempered chocolate.\r\nMilk or dark chocolate (semi-sweet chocolate) can also be used, but the mousse will be lighter in colour, less chocolatey and softer set.\r\n2. Cream: You must use full-fat cream that can be whipped – pure cream (35% fat), thickened cream (35% fat) or heavy cream (35 – 40% fat). Do not use pouring cream or dolloping cream that cannot be whipped – the label should state if the cream cannot be whipped. Low fat also won’t work here, the mousse won’t set properly.\r\n3. Chocolate Shavings: Use a small knife and scrape at a low angle on the flat side of a block of chocolate.\r\n4. Eggs tip: It’s easier to separate whites from yolks when eggs are cold, but whites at room temp fluff up better when closer to room temp. So separate the eggs when fridge cold then set aside while you prep the other ingredients to let the whites come to room temp a bit.\r\n5. Firmly whipped egg whites: Egg whites can be beaten to: soft peaks, firm and stiff peaks. We want the middle one – firm peaks. This is when you have a “elf hat” floppage at the top of the peak (see video). If it stands straight upright without the little hook then it’s stiff, not firm (still works fine but it won’t hold up as well after a few days in the fridge). If you do not get any type of peaks at all, then keep beating!\r\n6. Flavourings: Add liquor or other flavourings to the melted chocolate, making sure they’re at room temperature to avoid seizing. Stir in, cool as per recipe, and adjust to taste – but keep it to about 1 tbsp max or it may affect how the mousse sets.\r\nPro tip: Don’t add flavourings to plain melted chocolate – always mix it with something (like butter) first to prevent it turning grainy.\r\nStorage: Best within 2 days but keeps for a week in the fridge with only a slight reduction in aeration.\r\nNutrition per serving. Makes 4 x 1/2 cup (125ml) servings. It is quite rich!', '2026-09-06 01:46:04', '2026-09-06 01:46:04', 7);
+INSERT INTO `recipes` (`recipe_id`, `recipe_name`, `category`, `cooking_method`, `step`, `created_at`, `updated_at`, `user_id`) VALUES
+(34, 'Chocolate Cake', 'Dessert', 'Bake', 'Instructions\r\n\r\nPreheat oven to 180C°/350°F (160°C fan). Read Note 4 regarding shelf positions.\r\nGrease 2 x 22cm/9\" cake pans with butter, then line the base. (Note 3 re: springform pans and other pan sizes).\r\nBatter:\r\nSift flour, cocoa, baking powder and baking soda into a large bowl. Add Sugar and salt. Whisk briefly to combine.\r\nAdd eggs, milk, oil and vanilla. Whisk well to combine until lump free – about 30 seconds.\r\nAdd boiling water and whisk to incorporate. The batter is VERY thin (see video).\r\nPour batter into cake pans.\r\nBaking:\r\nBake for 35 minutes or until a wooden skewer inserted into the centre comes out clean. See Note 4 regarding cook time if pans are on different shelves.\r\nCool for 10 minutes, then turn out onto wire racks upside down (Note 5).\r\nCool completely before frosting. I frosted the cake with my Chocolate Buttercream Frosting (scale recipe up by 50%).\r\nRecipe Notes:\r\n1. Sugar – I use caster / superfine out of habit for all baking recipes, but regular is ok too.\r\n2. Regular cocoa powder works just fine here, but dutch processed will make it a slightly more intense chocolate flavour. I use regular for this cake.\r\n3. SPRINGFORM PAN (important): Even the best ones are not 100% leakproof so with very thin batters like with this cake, you will get a small amount of leakage. The best way to combat this is to “plug” the space where the sides meets the base with butter, and place a tray on the bottom of the oven to catch drips (don’t put cake pans on the tray, it affects heat circulation).\r\nOTHER PANS (use same oven temp per recipe):\r\nbundt pan – 50 minutes\r\nsingle 22cm/9″ pan – 40 to 45 minutes\r\n2 x 20cm / 8″ pans – 38 minutes\r\n3 x 20cm / 8″ pans – 32 minutes\r\n33 x 22 x 5 cm / 13 x 9 x 2″ rectangle pan – 35 – 40 minutes\r\nQuick way to make cake pan liner for base: take a piece of baking paper and fold in half, then quarters, then keep folding so it’s a small long triangle. Line up the pointy end with the middle of the cake pan, then snip the end off at the edge of the cake pan. Unfold and voila! A near perfect round cake pan liner that fits your pan perfectly!\r\n4. BAKING / SHELVES – If your oven is large enough for both cake pans to be on one shelf, place the shelf in the middle of the oven. If it’s not large enough, put one shelf 1/3 of the way down the oven, then the next shelf below it (check to ensure cake pan fits). If cakes are on separate shelves, take out the top one at 35 minutes per recipe, then move the bottom one up to the top shelf and bake for a further 5 minutes.\r\n5. I turn the cakes out upside down so the flat base becomes the surface used for frosting. Flat surface just looks nicer when you cut into the cake! This cake comes out pretty level, but if you want to be extra neat, feel free to level the cakes using a serrated knife.\r\n6. EASTER DECORATIONS as pictured in post and in the Easter Recipes post: baby chicks $2, speckled chocolate eggs and shredded paper all from Woolies. Chocolate basket made as follows: blow up balloon to the size you want the basket to be, place with tied end down in a rice bowl or something it fits in. Melt baking chocolate in microwave (about 1/2 cup chips/buttons), then transfer into small ziplock bag. Snip corner, then drizzle chocolate over exposed half of balloon. Let set in fridge, then carefully release air from balloon. Voila! Chocolate basket! Fill with shredded paper, eggs and chicks. (PS. Looking for a non-choc cake? Try this pastel blue Easter Cake, also charmingly topped with Easter eggs)!\r\n7. STORAGE: Keeps in an airtight container for up to 5 days and is still lovely and moist. Refrigerate if frosted and it’s very hot where you are. Freezing not ideal because it’s such a moist cake that it makes the crumb a bit wet so while it still looks like cake, when you eat it the texture is almost like chocolate pudding cake. Still tasty, just not as cakey as it should be.\r\n8. DIFFERENT COUNTRIES, different measures – This recipe will work with cup measures whether you are in Australia, US, Canada or anywhere else in the world (except Japan, please use weights provided).\r\nMeasuring cup sizes in the US and Canada are slightly different to the rest of the world, including Australia. While for most recipes, the difference is not enough to affect the outcome of the recipe, for baking recipes, it can mean the difference between success or an epic fail. I always test my cakes and cookies using both Australian (rest of world) and US cups to ensure it works for both. Usually it’s fine, such as this Chocolate Cake (either recipe has enough flex and/or difference is relative across the ingredients). If not, I provide ingredient measures for different countries (such as these Chewy Oatmeal Raisin Cookies).\r\n9. Nutrition is per serving, cake only, assuming 12 servings.', '2026-09-06 22:23:57', '2026-09-06 22:23:57', 1);
 
 -- --------------------------------------------------------
 
@@ -390,7 +401,7 @@ CREATE TABLE IF NOT EXISTS `recipe_images` (
   `image_path` varchar(255) NOT NULL,
   PRIMARY KEY (`image_id`),
   KEY `recipe_id` (`recipe_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=34 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=37 DEFAULT CHARSET=utf8mb3;
 
 --
 -- 转存表中的数据 `recipe_images`
@@ -428,7 +439,10 @@ INSERT INTO `recipe_images` (`image_id`, `recipe_id`, `image_path`) VALUES
 (30, 30, '../images/siu_mai.png'),
 (31, 31, '../images/chocolate_covered_strawberries.png'),
 (32, 33, '../images/recipe_6a9c555ce37003.42622215.webp'),
-(33, 33, '../images/recipe_6a9c555ce3eb73.75488653.webp');
+(33, 33, '../images/recipe_6a9c555ce3eb73.75488653.webp'),
+(34, 34, '../images/recipe_6a9d777d069da2.73248828.webp'),
+(35, 34, '../images/recipe_6a9d777d070b21.40028037.webp'),
+(36, 34, '../images/recipe_6a9d777d0753c1.75137013.webp');
 
 -- --------------------------------------------------------
 
@@ -779,7 +793,18 @@ INSERT INTO `recipe_ingredients` (`recipe_id`, `ingredient_id`, `amount`) VALUES
 (32, 170, '500g'),
 (32, 205, ''),
 (32, 206, ''),
-(32, 207, '');
+(32, 207, ''),
+(34, 208, '265 g'),
+(34, 209, '55 g'),
+(34, 210, '1.5 tsp'),
+(34, 3, '1.5 tsp'),
+(34, 12, '440 g'),
+(34, 134, '1 tsp'),
+(34, 91, '2'),
+(34, 72, '250 ml'),
+(34, 122, '125 ml'),
+(34, 36, '2 tsp'),
+(34, 172, '250 ml');
 
 -- --------------------------------------------------------
 
@@ -803,11 +828,9 @@ CREATE TABLE IF NOT EXISTS `star` (
 INSERT INTO `star` (`user_id`, `recipe_id`, `star_at`) VALUES
 (7, 2, '2026-09-06 01:40:25'),
 (7, 5, '2026-09-06 14:56:06'),
-(7, 4, '2026-09-06 01:40:43'),
 (7, 9, '2026-09-06 01:41:01'),
 (7, 33, '2026-09-06 02:29:30'),
 (7, 10, '2026-09-06 09:13:15'),
-(7, 11, '2026-09-06 09:13:17'),
 (7, 12, '2026-09-06 15:51:39'),
 (7, 8, '2026-09-06 16:21:57'),
 (7, 16, '2026-09-06 16:21:58');
@@ -827,7 +850,7 @@ CREATE TABLE IF NOT EXISTS `users` (
   `profile_image` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`user_id`),
   UNIQUE KEY `email` (`email`)
-) ENGINE=MyISAM AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb3;
 
 --
 -- 转存表中的数据 `users`
@@ -840,7 +863,8 @@ INSERT INTO `users` (`user_id`, `username`, `email`, `password`, `profile_image`
 (4, 'Boo', 'booboo151123@gmail.com', '00d8ae16f31f875365e5836e9158b88a', NULL),
 (5, 'Sam', 'samyuxiang28@gmail.com', '71c27fd565cecd00b9c5bd762e4ed555', NULL),
 (6, 'Xinhui', 'flytoera@gmail.com', '6d3a0c7b0702db11ae5d2433e2888fb5', NULL),
-(7, '2500959', '2500959@1utar.my', '1103fb62d4197f8f246ee1b22461ab19', NULL);
+(7, '2500959', '2500959@1utar.my', '1103fb62d4197f8f246ee1b22461ab19', NULL),
+(8, 'test', 'test@test.com', '05a671c66aefea124cc08b76ea6d30bb', NULL);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

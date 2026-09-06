@@ -1,5 +1,11 @@
 # Recipe_Sharing_Website
 
+# Video
+https://drive.google.com/file/d/1xdyIIrwMRooIQ2ItR2KOrOU3rvkA6Owv/view?usp=drivesdk
+
+Click the php folder will turn to the home page to start
+http://localhost/UECS2194_Web_Application_Development/Recipe_Sharing_Website/Recipe_Sharing_Website/php/index.php
+
 ## Test User Login Accounts
 
 The following test accounts can be used to log in to the Recipe Sharing Website.
@@ -39,3 +45,9 @@ The following test accounts can be used to log in to the Recipe Sharing Website.
 **Username:** Xinhui  
 **Email:** flytoera@gmail.com  
 **Password:** flytoera  
+
+### User 7
+
+**Username:** 2500959  
+**Email:** 2500959@1utar.my 
+**Password:** 25UEB00959 
